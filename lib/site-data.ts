@@ -1223,6 +1223,80 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       reflection:
         "The temptation was to redesign the mobile form, which is what web analytics alone would have justified. Crossing it with form data killed that plan and saved weeks of work on something that already worked."
     },
+    nextSlug: "installpros-uk-segments"
+  },
+  {
+    kind: "experience",
+    slug: "installpros-uk-segments",
+    title: "InstallPros · U.K. segments",
+    clientOrBrand: "Install Pros U.K.",
+    role: "Product Designer",
+    period: "2026",
+    scope: "Research, UX/UI, front-end & analytics",
+    summary:
+      "Landing pages for businesses, vehicles and home security, each built from what those customers ask in chat, on the parts the residential landing already had.",
+    tags: ["CRO", "User Research", "Landing Pages"],
+    featured: false,
+    href: "/work/installpros-uk-segments",
+    cardVisual: {
+      type: "image",
+      // The three live heroes on a phone, composed at 16:11, the card frame's ratio.
+      src: "/projects/installpros-uk-segments/card-cover.webp",
+      alt: "The commercial, vehicle and home security landing pages on a phone, each with the first form question in the hero",
+      tone: "paper"
+    },
+    glance: {
+      challenge:
+        "Every old segment form lost most of its people at the first question, the postcode: 84% of drop-offs on residential, 78% on commercial, 89% on security.",
+      role: "Sole designer. I read and classified 1,932 customer chats, sent the client open questions per segment, and designed and built each page on the residential landing's components.",
+      outcome:
+        "Form starts went up on every page with paid traffic. Commercial went from 7.6% to 18.4% visitor to lead."
+    },
+    businessContext: [
+      "After the residential landing, InstallPros wanted pages for businesses, vehicles and home security, each sold through Google Ads to its own form on the old site."
+    ],
+    audience: [
+      "Businesses ask who has to approve the install and what it will run. Vehicle owners stall on process, not price. Home security buyers start from what they need: an alarm, cameras or both."
+    ],
+    strategy: [
+      "Answer what each segment asks, in the order it asks it, and leave out what it never asks for. Put the first question of the form in the hero, so the first thing a visitor does is begin."
+    ],
+    architecture: {
+      body: [
+        "Each page is built on the residential landing's parts, so a new segment is mostly new content: between 15% and 41% new code per page."
+      ]
+    },
+    conversion: [
+      {
+        question: "Why does every segment page start the form in the hero?",
+        decision: "The first question of the form sits in the hero on every page.",
+        rationale:
+          "On every old form the first question was where most people left, and the narrower the product, the fewer people started.",
+        tradeoff:
+          "Security, the one page that starts with a tap instead of typing, lifted starts least, and fewer of the people who start it now finish."
+      }
+    ],
+    visualDirection:
+      "The same parts as the residential landing, so each new page differs only where its customers ask something different.",
+    finalExperience: [
+      {
+        caption: "The commercial page on a phone: the postcode field sits under the headline, in the first screen.",
+        visual: {
+          type: "image",
+          src: "/projects/installpros-uk-segments/hero-commercial-phone.webp",
+          alt: "The commercial landing page on a phone"
+        }
+      }
+    ],
+    outcome: {
+      results: [
+        "Form start went up on every page: commercial 24.3% to 56.3%, vehicles 10.4% to 32.3%, home security 17.4% to 26.6%.",
+        "Commercial more than doubled visitor to lead, from 7.6% to 18.4%.",
+        "Static caravans, boats and CCTV are built and waiting for traffic."
+      ],
+      reflection:
+        "Security moved least, and fewer of the people who start it now finish. That is the next thing to fix."
+    },
     nextSlug: "emmvi-growth-platform"
   },
   {

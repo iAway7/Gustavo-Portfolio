@@ -103,6 +103,18 @@ export const projectI18n: Record<string, Record<Locale, { title: string; summary
         "Auditoría y rediseño del funnel de InstallPros en Reino Unido, donde dos de cada tres visitas se iban de la landing sin escribir un carácter."
     }
   },
+  "installpros-uk-segments": {
+    en: {
+      title: "InstallPros · U.K. segments",
+      summary:
+        "Landing pages for businesses, vehicles and home security, each built from what those customers ask in chat, on the parts the residential landing already had."
+    },
+    es: {
+      title: "InstallPros · Segmentos en Reino Unido",
+      summary:
+        "Landings para empresas, vehículos y seguridad para el hogar, cada una construida a partir de lo que esos clientes preguntan en el chat, sobre las piezas que ya tenía la landing residencial."
+    }
+  },
   "emmvi-growth-platform": {
     en: {
       title: "Emmvi",

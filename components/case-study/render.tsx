@@ -6,6 +6,7 @@ import { EmmviCaseStudy } from "@/components/case-study/emmvi/emmvi-case-study";
 import { ExperienceCaseStudy } from "@/components/case-study/experience-case-study";
 import { FieldOperationsCaseStudy } from "@/components/case-study/field-operations/field-operations-case-study";
 import { InstallProsUkCaseStudy } from "@/components/case-study/installpros-uk/installpros-uk-case-study";
+import { InstallProsUkSegmentsCaseStudy } from "@/components/case-study/installpros-uk-segments/installpros-uk-segments-case-study";
 import { InstallProsWebsiteAlt2CaseStudy } from "@/components/case-study/installpros-website-alt-2/installpros-website-alt-2-case-study";
 import { ProductCaseStudy } from "@/components/case-study/product-case-study";
 import { breadcrumbJsonLd, caseStudyJsonLd, JsonLd } from "@/components/json-ld";
@@ -84,7 +85,9 @@ export function CaseStudyContent({ slug, locale }: { slug: string; locale: Local
       <InstallProsWebsiteAlt2CaseStudy project={project} nextProject={nextProject} locale={locale} />
     ) : project.slug === "installpros-uk-landing" ? (
       <InstallProsUkCaseStudy project={project} nextProject={nextProject} locale={locale} />
-    ) : project.slug === "agencyhub-platform" ? (
+    ) : project.slug === "installpros-uk-segments" ? (
+      <InstallProsUkSegmentsCaseStudy project={project} nextProject={nextProject} locale={locale} />
+    ) :project.slug === "agencyhub-platform" ? (
       <AgencyHubGodCaseStudy project={project} nextProject={nextProject} locale={locale} />
     ) : project.slug === "emmvi-growth-platform" ? (
       <EmmviCaseStudy project={project} nextProject={nextProject} locale={locale} />

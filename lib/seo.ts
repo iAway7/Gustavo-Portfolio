@@ -29,6 +29,7 @@ export const OG_IMAGE_BY_SLUG: Record<string, string> = {
   "agencyhub-platform": "/og/agencyhub.png",
   "installpros-website": "/og/installpros-website.png",
   "installpros-uk-landing": "/og/installpros-uk-landing.png",
+  "installpros-uk-segments": "/og/installpros-uk-segments.png",
   "emmvi-growth-platform": "/og/emmvi.png"
 };
 
