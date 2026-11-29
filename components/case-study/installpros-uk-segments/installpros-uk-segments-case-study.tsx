@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 
+import { BrowserFrame } from "@/components/case-study/emmvi/browser-frame";
+import { ComparisonPanel } from "@/components/case-study/installpros-uk/comparison-panel";
 import { PartLabel, PullStatement } from "@/components/case-study/installpros-uk/ledgers";
-import { COPY } from "@/components/case-study/installpros-uk-segments/copy";
+import { COPY, SHOT } from "@/components/case-study/installpros-uk-segments/copy";
 import {
-  CloneDiff,
   DropoffBars,
-  PhoneTrio,
-  SegmentCards,
-  SegmentResults
+  SegmentResults,
+  SegmentShowcase
 } from "@/components/case-study/installpros-uk-segments/figures";
 import { MagneticLink } from "@/components/magnetic-link";
 import { Reveal } from "@/components/reveal";
@@ -17,7 +17,6 @@ import type { ProjectCaseStudy } from "@/lib/site-data";
 
 const PARA = "text-[clamp(1rem,1.05vw,1.125rem)] leading-[1.75] text-muted";
 const STANDFIRST = "text-[clamp(1.125rem,1.6vw,1.5rem)] leading-[1.5] text-muted";
-const H3 = "text-[clamp(1.3rem,2vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.03em] text-text";
 
 /** Alternating band, the same rhythm as the U.K. case it follows. */
 function Band({ tinted = false, children }: { tinted?: boolean; children: ReactNode }) {
@@ -78,9 +77,17 @@ export function InstallProsUkSegmentsCaseStudy({
             </dl>
           </Reveal>
 
-          <div className="mx-auto mt-12 w-full max-w-[78rem]">
-            <PhoneTrio phones={c.hero.phones} />
-          </div>
+          <Reveal delay={0.1} className="mx-auto mt-12 w-full max-w-[78rem]">
+            <BrowserFrame
+              src={SHOT.heroDesktop.src}
+              alt={c.hero.alt}
+              url={c.hero.url}
+              aspect="aspect-[1100/709]"
+              sizes="(min-width: 1248px) 78rem, 100vw"
+              quality={90}
+              priority
+            />
+          </Reveal>
         </div>
       </section>
 
@@ -116,29 +123,8 @@ export function InstallProsUkSegmentsCaseStudy({
           <h2 className="section-title">{c.part02.title}</h2>
           <p className={cn("mt-6", PARA)}>{c.part02.intro}</p>
         </Reveal>
-        <div className="mt-10">
-          <SegmentCards items={c.part02.segments} />
-        </div>
-
-        <Reveal className="mt-20 max-w-[44rem] sm:mt-24">
-          <h3 className={H3}>{c.part02.leaveOutTitle}</h3>
-          {c.part02.leaveOut.map((paragraph) => (
-            <p key={paragraph} className={cn("mt-6", PARA)}>
-              {paragraph}
-            </p>
-          ))}
-        </Reveal>
-
         <div className="mt-12">
-          <Reveal>
-            <p className="section-label">{c.part02.figureLabel}</p>
-          </Reveal>
-          <div className="mt-6">
-            <CloneDiff columns={c.part02.clone} label={c.part02.figureLabel} />
-          </div>
-          <Reveal delay={0.06}>
-            <p className="mt-8 max-w-[44rem] text-[0.9375rem] leading-6 text-muted">{c.part02.figureNote}</p>
-          </Reveal>
+          <SegmentShowcase items={c.part02.segments} />
         </div>
       </Band>
 
@@ -152,6 +138,21 @@ export function InstallProsUkSegmentsCaseStudy({
               {paragraph}
             </p>
           ))}
+        </Reveal>
+
+        {c.part03.pairs.map(([before, after], index) => (
+          <ComparisonPanel
+            key={before.figure}
+            // The panel's own fill is the band's tint; white keeps it visible here.
+            className={index === 0 ? "mt-12 !bg-canvas" : "mt-8 !bg-canvas"}
+            portrait
+            before={before}
+            after={after}
+          />
+        ))}
+
+        <Reveal className="mt-12 max-w-[44rem]">
+          <p className={PARA}>{c.part03.reuse}</p>
         </Reveal>
       </Band>
 

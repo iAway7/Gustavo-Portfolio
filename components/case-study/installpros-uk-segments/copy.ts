@@ -1,8 +1,7 @@
-import type { Hypothesis } from "@/components/case-study/installpros-uk/ledgers";
+import type { ComparisonSide } from "@/components/case-study/installpros-uk/comparison-panel";
 import type {
-  CloneColumn,
   DropoffRow,
-  Phone,
+  Segment,
   SegmentResult
 } from "@/components/case-study/installpros-uk-segments/figures";
 import type { Locale } from "@/lib/i18n";
@@ -10,13 +9,22 @@ import type { Locale } from "@/lib/i18n";
 const IMG = "/projects/installpros-uk-segments";
 
 /**
- * Phone captures of the live heroes, 390 × 732 CSS px at 2×. The security
- * capture has the Ajax hero render hidden: its image rights are still open.
+ * Captures of the live pages, November 2026. Phones are the first screen at
+ * 390 × 664 CSS px, 2×; old and new share that size so each pair lines up.
+ * The new security capture has the Ajax hero render hidden: its image rights
+ * are still open.
  */
 export const SHOT = {
-  commercial: { src: `${IMG}/hero-commercial-phone.webp`, width: 780, height: 1464 },
-  vehicles: { src: `${IMG}/hero-vehicles-phone.webp`, width: 780, height: 1464 },
-  security: { src: `${IMG}/hero-security-phone.webp`, width: 780, height: 1464 }
+  heroDesktop: { src: `${IMG}/hero-commercial-desktop.webp`, width: 2200, height: 1418 },
+  oldCommercial: { src: `${IMG}/old-commercial-phone.webp`, width: 780, height: 1328 },
+  oldVehicles: { src: `${IMG}/old-vehicles-phone.webp`, width: 780, height: 1328 },
+  oldSecurity: { src: `${IMG}/old-security-phone.webp`, width: 780, height: 1328 },
+  newCommercial: { src: `${IMG}/hero-commercial-phone.webp`, width: 780, height: 1328 },
+  newVehicles: { src: `${IMG}/hero-vehicles-phone.webp`, width: 780, height: 1328 },
+  newSecurity: { src: `${IMG}/hero-security-phone.webp`, width: 780, height: 1328 },
+  systems: { src: `${IMG}/commercial-systems.webp`, width: 2400, height: 1362 },
+  fitted: { src: `${IMG}/vehicles-fitted.webp`, width: 1800, height: 1943 },
+  sensors: { src: `${IMG}/security-sensors.webp`, width: 2400, height: 1913 }
 } as const;
 
 type Copy = {
@@ -25,7 +33,8 @@ type Copy = {
     title: string;
     subtitle: string;
     meta: [string, string][];
-    phones: Phone[];
+    url: string;
+    alt: string;
   };
   part01: {
     part: string;
@@ -42,14 +51,16 @@ type Copy = {
     label: string;
     title: string;
     intro: string;
-    segments: Hypothesis[];
-    leaveOutTitle: string;
-    leaveOut: string[];
-    figureLabel: string;
-    clone: CloneColumn[];
-    figureNote: string;
+    segments: Segment[];
   };
-  part03: { part: string; label: string; title: string; body: string[] };
+  part03: {
+    part: string;
+    label: string;
+    title: string;
+    body: string[];
+    pairs: [ComparisonSide, ComparisonSide][];
+    reuse: string;
+  };
   part04: {
     part: string;
     label: string;
@@ -77,23 +88,8 @@ export const COPY: Record<Locale, Copy> = {
         ["Timeline", "2026"],
         ["Scope", "Research, UX/UI, front-end & analytics"]
       ],
-      phones: [
-        {
-          ...SHOT.commercial,
-          label: "Businesses",
-          alt: "The commercial page on a phone: the postcode field sits under the headline, in the first screen"
-        },
-        {
-          ...SHOT.vehicles,
-          label: "Vehicles",
-          alt: "The vehicle page on a phone: the address field sits under the headline, in the first screen"
-        },
-        {
-          ...SHOT.security,
-          label: "Home security",
-          alt: "The home security page on a phone: three buttons ask what you need, alarm, cameras or both"
-        }
-      ]
+      url: "get.installpros.co.uk/commercial-starlink-installation",
+      alt: "The commercial landing I built: “What is unreliable internet costing your business?” with the postcode field under it"
     },
     part01: {
       part: "Part 01",
@@ -122,59 +118,114 @@ export const COPY: Record<Locale, Copy> = {
         {
           kicker: "Businesses",
           statement: "Ask who has to approve the install and what it will run.",
-          body: "The commercial page has a pack for whoever has to sign it off, the sectors it serves and client logos. Half its visitors are on a desktop, so it's laid out for both."
+          body: "The commercial page has a pack for whoever has to sign it off, the sectors it serves and client logos. Half its visitors are on a desktop, so it's laid out for both.",
+          shot: {
+            ...SHOT.systems,
+            lead: "What it will run",
+            body: "Six systems a business already runs, from card machines to VPNs, because 51 of 178 business chats asked whether their kit would work.",
+            alt: "Commercial page section “Built around the systems you already use”: payments, Wi-Fi, CCTV, phones, VPNs and multiple buildings"
+          }
         },
         {
           kicker: "Vehicles",
           statement: "Don't leave over price. They stall on process.",
-          body: "Only one of twelve quotes was lost on price. Of 30 vehicle and boat chats, 14 were stuck waiting on a roof photo, a fitting proposal or a reply. So the page explains where it's fitted, how it's fixed, permanent or removable, and power, and asks for the photo up front."
+          body: "Only one of twelve quotes was lost on price. Of 30 vehicle and boat chats, 14 were stuck waiting on a roof photo, a fitting proposal or a reply. So the page explains where it's fitted, how it's fixed, permanent or removable, and power, and asks for the photo up front.",
+          added: {
+            heading: "Added from the chats",
+            items: [
+              "A finished install, right under the hero",
+              "How it's fixed: no suction cups, hidden cable",
+              "Permanent or removable",
+              "Power, off grid and on hook-up",
+              "Quoted from two photos",
+              "The plan on the road"
+            ]
+          },
+          shot: {
+            ...SHOT.fitted,
+            lead: "How it's fixed, and what powers it",
+            body: "Each title answers a fear from the chats, not a part: “No suction cups”, “Hidden cable, no leaks”. Then permanent or removable, with a recommendation.",
+            alt: "Vehicle page section “Fitted like it came with the vehicle”: six fitting answers, then permanent or removable side by side"
+          }
         },
         {
           kicker: "Home security",
           statement: "Started from the five questions the sales team asks on every call.",
-          body: "The first step asks what you need: an alarm, cameras or both, with a way in for “something stopped working”."
+          body: "The first step asks what you need: an alarm, cameras or both, with a way in for “something stopped working”.",
+          shot: {
+            ...SHOT.sensors,
+            lead: "How it protects",
+            body: "The first of the five questions. The sensors fire one by one over a night scene, with a card for each under it, and the heading is in the sales lead's words.",
+            alt: "Security page section “Know the second someone breaks in”: a living room at night with sensor alerts, over four sensor cards"
+          }
         }
-      ],
-      leaveOutTitle: "What each page leaves out matters as much.",
-      leaveOut: [
-        "The vehicle page was cloned from the commercial one and lost the logos, the sectors and the site approval pack, because nobody with a motorhome asked for them. The security page leaves out every claim the client couldn't confirm yet."
-      ],
-      figureLabel: "Commercial → Vehicles",
-      clone: [
-        {
-          heading: "Taken out",
-          tone: "removed",
-          items: ["Client logos", "Sectors", "Site approval pack", "The fixed-site speed argument"]
-        },
-        {
-          heading: "Kept",
-          tone: "kept",
-          items: ["The form in the hero", "Reviews", "Coverage map", "FAQ"]
-        },
-        {
-          heading: "Added from the chats",
-          tone: "added",
-          items: [
-            "A finished install, right under the hero",
-            "How it's fixed: no suction cups, hidden cable",
-            "Permanent or removable",
-            "Power, off grid and on hook-up",
-            "Quoted from two photos",
-            "The plan on the road"
-          ]
-        }
-      ],
-      figureNote:
-        "The vehicle page started as a copy of the commercial page. Section by section: what stayed, what went and what the chats added."
+      ]
     },
     part03: {
       part: "Part 03",
       label: "Start in the hero",
       title: "The first thing a visitor does is begin.",
       body: [
-        "Every page puts the first question of the form in the hero, so the first thing a visitor does is begin. On the business and vehicle pages that's the postcode or the address. On security it's one tap: alarm, cameras or both.",
+        "Every page puts the first question of the form in the hero, so the first thing a visitor does is begin. The old pages each put it somewhere different: under the headline, at the bottom of the page, behind a button."
+      ],
+      pairs: [
+        [
+          {
+            label: "Before · Commercial",
+            figure: "Fig. 01",
+            lead: "The postcode as a thin line",
+            body: "The question was already in the first screen: a Paperform field drawn as a single line under the headline.",
+            alt: "The old WordPress commercial page on a phone: the postcode field is a thin line under the headline",
+            ...SHOT.oldCommercial
+          },
+          {
+            label: "After · Commercial",
+            figure: "Fig. 02",
+            lead: "The same question, the page's own form",
+            body: "The install type is already set to commercial, so nobody is asked what they want installed.",
+            alt: "The new commercial page on a phone: a full postcode field under “Check Availability”",
+            ...SHOT.newCommercial
+          }
+        ],
+        [
+          {
+            label: "Before · Vehicles",
+            figure: "Fig. 03",
+            lead: "No form in sight",
+            body: "A heading and a paragraph. The form was at the bottom of the page, about fourteen screens down.",
+            alt: "The old WordPress car page on a phone: a heading and a long paragraph, no form",
+            ...SHOT.oldVehicles
+          },
+          {
+            label: "After · Vehicles",
+            figure: "Fig. 04",
+            lead: "The address under the headline",
+            body: "The install type is preset and the service step skipped: they arrived from a vehicle ad on a vehicle page.",
+            alt: "The new vehicle page on a phone: the address field under the headline",
+            ...SHOT.newVehicles
+          }
+        ],
+        [
+          {
+            label: "Before · Security",
+            figure: "Fig. 05",
+            lead: "A button to a pop-up",
+            body: "“Get a quote!” opened a pop-up form, and the pop-up started with the postcode.",
+            alt: "The old WordPress Ajax page on a phone: a headline and a “Get a quote!” button",
+            ...SHOT.oldSecurity
+          },
+          {
+            label: "After · Security",
+            figure: "Fig. 06",
+            lead: "One tap first",
+            body: "Alarm, cameras or both, and the postcode after that. A link sends anyone whose system stopped working down the repair path.",
+            alt: "The new security page on a phone: three buttons ask what you need, with a link for an existing system",
+            ...SHOT.newSecurity
+          }
+        ]
+      ],
+      reuse:
         "They are built on the same parts as the residential page, so a new segment is mostly new content: between 15% and 41% new code per page."
-      ]
     },
     part04: {
       part: "Part 04",
@@ -216,7 +267,7 @@ export const COPY: Record<Locale, Copy> = {
     closing: {
       nextProject: "Next project",
       footnote:
-        "Figures rounded. Screenshots of the live pages, November 2026. The security page's hero image is hidden until its image rights are cleared."
+        "Figures rounded. Screenshots of the old and new pages, both still live in November 2026. The new security page's hero image is hidden until its image rights are cleared."
     }
   },
   es: {
@@ -230,23 +281,8 @@ export const COPY: Record<Locale, Copy> = {
         ["Periodo", "2026"],
         ["Alcance", "Investigación, UX/UI, front-end y analítica"]
       ],
-      phones: [
-        {
-          ...SHOT.commercial,
-          label: "Empresas",
-          alt: "La página comercial en un móvil: el campo del código postal está bajo el titular, en la primera pantalla"
-        },
-        {
-          ...SHOT.vehicles,
-          label: "Vehículos",
-          alt: "La página de vehículos en un móvil: el campo de la dirección está bajo el titular, en la primera pantalla"
-        },
-        {
-          ...SHOT.security,
-          label: "Seguridad para el hogar",
-          alt: "La página de seguridad en un móvil: tres botones preguntan qué necesitas, alarma, cámaras o las dos"
-        }
-      ]
+      url: "get.installpros.co.uk/commercial-starlink-installation",
+      alt: "La landing comercial que construí: “What is unreliable internet costing your business?” con el campo del código postal debajo"
     },
     part01: {
       part: "Parte 01",
@@ -275,59 +311,114 @@ export const COPY: Record<Locale, Copy> = {
         {
           kicker: "Empresas",
           statement: "Preguntan quién tiene que aprobar la instalación y qué va a funcionar con ella.",
-          body: "La página comercial tiene un dossier para quien tenga que dar el visto bueno, los sectores a los que da servicio y logos de clientes. La mitad de sus visitas llegan desde ordenador, así que está pensada para los dos."
+          body: "La página comercial tiene un dossier para quien tenga que dar el visto bueno, los sectores a los que da servicio y logos de clientes. La mitad de sus visitas llegan desde ordenador, así que está pensada para los dos.",
+          shot: {
+            ...SHOT.systems,
+            lead: "Qué va a funcionar con ella",
+            body: "Seis sistemas que una empresa ya tiene, de los datáfonos a las VPN, porque 51 de 178 chats de empresas preguntaban si su equipo iba a funcionar.",
+            alt: "Sección de la página comercial “Built around the systems you already use”: pagos, wifi, CCTV, teléfonos, VPN y varios edificios"
+          }
         },
         {
           kicker: "Vehículos",
           statement: "No se van por el precio. Se atascan en el proceso.",
-          body: "Solo uno de doce presupuestos se perdió por precio. De 30 chats de vehículos y barcos, 14 estaban parados esperando una foto del techo, una propuesta de montaje o una respuesta. Así que la página explica dónde se instala, cómo se fija, si es fija o desmontable y cómo se alimenta, y pide la foto desde el principio."
+          body: "Solo uno de doce presupuestos se perdió por precio. De 30 chats de vehículos y barcos, 14 estaban parados esperando una foto del techo, una propuesta de montaje o una respuesta. Así que la página explica dónde se instala, cómo se fija, si es fija o desmontable y cómo se alimenta, y pide la foto desde el principio.",
+          added: {
+            heading: "Se añadió desde los chats",
+            items: [
+              "Una instalación terminada, justo bajo el hero",
+              "Cómo se fija: sin ventosas, cable oculto",
+              "Fija o desmontable",
+              "Alimentación, sin enchufe y conectado a red",
+              "Presupuesto a partir de dos fotos",
+              "El plan en la carretera"
+            ]
+          },
+          shot: {
+            ...SHOT.fitted,
+            lead: "Cómo se fija y de dónde saca la corriente",
+            body: "Cada título responde a un miedo de los chats, no a una pieza: “No suction cups”, “Hidden cable, no leaks”. Después, fija o desmontable, con una recomendación.",
+            alt: "Sección de la página de vehículos “Fitted like it came with the vehicle”: seis respuestas sobre el montaje y, debajo, fija o desmontable lado a lado"
+          }
         },
         {
           kicker: "Seguridad para el hogar",
           statement: "Partió de las cinco preguntas que el equipo de ventas hace en cada llamada.",
-          body: "El primer paso pregunta qué necesitas: alarma, cámaras o las dos, con una entrada para “algo dejó de funcionar”."
+          body: "El primer paso pregunta qué necesitas: alarma, cámaras o las dos, con una entrada para “algo dejó de funcionar”.",
+          shot: {
+            ...SHOT.sensors,
+            lead: "Cómo protege",
+            body: "La primera de las cinco preguntas. Los sensores saltan uno a uno sobre una escena nocturna, con una tarjeta para cada uno debajo, y el titular está en las palabras del responsable de ventas.",
+            alt: "Sección de la página de seguridad “Know the second someone breaks in”: un salón de noche con alertas de sensores, sobre cuatro tarjetas"
+          }
         }
-      ],
-      leaveOutTitle: "Lo que cada página deja fuera importa igual.",
-      leaveOut: [
-        "La página de vehículos se clonó de la comercial y perdió los logos, los sectores y el dossier de aprobación, porque nadie con una autocaravana los pidió. La página de seguridad deja fuera todas las afirmaciones que el cliente todavía no podía confirmar."
-      ],
-      figureLabel: "Comercial → Vehículos",
-      clone: [
-        {
-          heading: "Se fue",
-          tone: "removed",
-          items: ["Logos de clientes", "Sectores", "Dossier de aprobación", "El argumento de velocidad para un local fijo"]
-        },
-        {
-          heading: "Se quedó",
-          tone: "kept",
-          items: ["El formulario en el hero", "Reseñas", "Mapa de cobertura", "Preguntas frecuentes"]
-        },
-        {
-          heading: "Se añadió desde los chats",
-          tone: "added",
-          items: [
-            "Una instalación terminada, justo bajo el hero",
-            "Cómo se fija: sin ventosas, cable oculto",
-            "Fija o desmontable",
-            "Alimentación, sin enchufe y conectado a red",
-            "Presupuesto a partir de dos fotos",
-            "El plan en la carretera"
-          ]
-        }
-      ],
-      figureNote:
-        "La página de vehículos empezó como una copia de la comercial. Sección por sección: lo que se quedó, lo que se fue y lo que añadieron los chats."
+      ]
     },
     part03: {
       part: "Parte 03",
       label: "Empezar en el hero",
       title: "Lo primero que hace una visita es empezar.",
       body: [
-        "Cada página pone la primera pregunta del formulario en el hero, para que lo primero que haga una visita sea empezar. En empresas y vehículos es el código postal o la dirección. En seguridad es un toque: alarma, cámaras o las dos.",
+        "Cada página pone la primera pregunta del formulario en el hero, para que lo primero que haga una visita sea empezar. Las páginas antiguas la ponían cada una en un sitio distinto: bajo el titular, al final de la página, detrás de un botón."
+      ],
+      pairs: [
+        [
+          {
+            label: "Antes · Comercial",
+            figure: "Fig. 01",
+            lead: "El código postal como una línea fina",
+            body: "La pregunta ya estaba en la primera pantalla: un campo de Paperform dibujado como una sola línea bajo el titular.",
+            alt: "La página comercial antigua de WordPress en un móvil: el campo del código postal es una línea fina bajo el titular",
+            ...SHOT.oldCommercial
+          },
+          {
+            label: "Después · Comercial",
+            figure: "Fig. 02",
+            lead: "La misma pregunta, en el formulario propio",
+            body: "El tipo de instalación ya viene marcado como comercial, así que nadie tiene que decir qué quiere instalar.",
+            alt: "La página comercial nueva en un móvil: un campo de código postal completo bajo “Check Availability”",
+            ...SHOT.newCommercial
+          }
+        ],
+        [
+          {
+            label: "Antes · Vehículos",
+            figure: "Fig. 03",
+            lead: "Ni rastro del formulario",
+            body: "Un titular y un párrafo. El formulario estaba al final de la página, unas catorce pantallas más abajo.",
+            alt: "La página antigua de WordPress para coches en un móvil: un titular y un párrafo largo, sin formulario",
+            ...SHOT.oldVehicles
+          },
+          {
+            label: "Después · Vehículos",
+            figure: "Fig. 04",
+            lead: "La dirección bajo el titular",
+            body: "El tipo de instalación viene marcado y el paso del servicio se salta: llegaron desde un anuncio de vehículos a una página de vehículos.",
+            alt: "La página de vehículos nueva en un móvil: el campo de la dirección bajo el titular",
+            ...SHOT.newVehicles
+          }
+        ],
+        [
+          {
+            label: "Antes · Seguridad",
+            figure: "Fig. 05",
+            lead: "Un botón que abre un pop-up",
+            body: "“Get a quote!” abría un formulario en un pop-up, y el pop-up empezaba por el código postal.",
+            alt: "La página antigua de WordPress de Ajax en un móvil: un titular y un botón “Get a quote!”",
+            ...SHOT.oldSecurity
+          },
+          {
+            label: "Después · Seguridad",
+            figure: "Fig. 06",
+            lead: "Primero, un toque",
+            body: "Alarma, cámaras o las dos, y después el código postal. Un enlace lleva a quien tiene un sistema que dejó de funcionar al camino de reparación.",
+            alt: "La página de seguridad nueva en un móvil: tres botones preguntan qué necesitas, con un enlace para un sistema existente",
+            ...SHOT.newSecurity
+          }
+        ]
+      ],
+      reuse:
         "Están construidas con las mismas piezas que la página residencial, así que un segmento nuevo es sobre todo contenido nuevo: entre un 15% y un 41% de código nuevo por página."
-      ]
     },
     part04: {
       part: "Parte 04",
@@ -369,7 +460,7 @@ export const COPY: Record<Locale, Copy> = {
     closing: {
       nextProject: "Siguiente proyecto",
       footnote:
-        "Cifras redondeadas. Capturas de las páginas en vivo, noviembre de 2026. La imagen del hero de seguridad está oculta hasta que se aclaren sus derechos de imagen."
+        "Cifras redondeadas. Capturas de las páginas antiguas y nuevas, las dos todavía en línea en noviembre de 2026. La imagen del hero de la página de seguridad nueva está oculta hasta que se aclaren sus derechos de imagen."
     }
   }
 };

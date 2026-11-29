@@ -2,43 +2,6 @@ import Image from "next/image";
 
 import type { Hypothesis } from "@/components/case-study/installpros-uk/ledgers";
 import { Reveal } from "@/components/reveal";
-import { cn } from "@/lib/utils";
-
-export type Phone = { src: string; width: number; height: number; label: string; alt: string };
-
-/**
- * The three live heroes on a phone, side by side. On a phone the row scrolls
- * sideways instead of shrinking three screenshots to an unreadable width.
- * One Reveal for the whole row: a per-phone Reveal would keep the off-screen
- * phones hidden, and the peeking edge is what tells people the row scrolls.
- */
-export function PhoneTrio({ phones }: { phones: readonly Phone[] }) {
-  return (
-    <Reveal className="rounded-[2rem] bg-panel px-4 py-8 sm:px-10 sm:py-12 lg:px-16 lg:py-16">
-      <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:pb-0 lg:gap-10">
-        {phones.map((phone, index) => (
-          <div key={phone.src} className="w-[72%] shrink-0 snap-center sm:w-auto">
-            <figure>
-              <div className="overflow-hidden rounded-[1.75rem] border border-line bg-canvas shadow-float">
-                <Image
-                  src={phone.src}
-                  alt={phone.alt}
-                  width={phone.width}
-                  height={phone.height}
-                  quality={90}
-                  priority={index === 0}
-                  className="h-auto w-full"
-                  sizes="(min-width: 1248px) 22rem, (min-width: 640px) 30vw, 72vw"
-                />
-              </div>
-              <figcaption className="mt-4 section-label">{phone.label}</figcaption>
-            </figure>
-          </div>
-        ))}
-      </div>
-    </Reveal>
-  );
-}
 
 export type DropoffRow = { label: string; share: number; value: string };
 
@@ -87,68 +50,91 @@ export function DropoffBars({
   );
 }
 
-/** What each segment asks, and what its page does about it. */
-export function SegmentCards({ items }: { items: Hypothesis[] }) {
-  return (
-    <div className="grid gap-5 lg:grid-cols-3">
-      {items.map((item, index) => (
-        <Reveal key={item.kicker} delay={index * 0.06} className="editorial-card p-7">
-          <p className="text-[1rem] font-bold uppercase tracking-[0.18em] text-muted">{item.kicker}</p>
-          <p className="mt-4 text-[clamp(1.2rem,1.8vw,1.5rem)] font-medium leading-[1.25] tracking-[-0.02em] text-text">
-            {item.statement}
-          </p>
-          <p className="mt-4 text-base leading-[1.75] text-muted">{item.body}</p>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
-export type CloneColumn = {
-  heading: string;
-  tone: "removed" | "kept" | "added";
-  items: string[];
+export type Segment = Hypothesis & {
+  /** What the chats added to this page, listed under the text. */
+  added?: { heading: string; items: string[] };
+  /** The section of the live page that answers this segment's question. */
+  shot: { src: string; width: number; height: number; alt: string; lead: string; body: string };
 };
 
-/** The commercial page, cloned and subtracted: three columns, section by section. */
-export function CloneDiff({ columns, label }: { columns: CloneColumn[]; label: string }) {
+/**
+ * One row per segment: what its customers ask on the left, the section of the
+ * live page that answers it on the right. The screenshot opens full size,
+ * because a desktop section is unreadable at phone width.
+ */
+export function SegmentShowcase({ items }: { items: Segment[] }) {
   return (
-    <div role="group" aria-label={label} className="grid gap-10 md:grid-cols-3 md:gap-x-10 lg:gap-x-16">
-      {columns.map((column, index) => (
-        <Reveal key={column.heading} delay={index * 0.05} className="border-t border-line pt-6">
-          <p
-            className={cn(
-              "text-[1rem] font-bold uppercase tracking-[0.18em]",
-              column.tone === "added" ? "text-accent" : "text-muted"
-            )}
-          >
-            {column.heading}
-          </p>
-          <ul role="list" className="mt-5 grid gap-3">
-            {column.items.map((item) => (
-              <li
-                key={item}
-                className={cn(
-                  "flex gap-3 text-[clamp(1rem,1.05vw,1.125rem)] leading-[1.5]",
-                  column.tone === "removed" ? "text-muted line-through decoration-1" : "text-text"
-                )}
+    <div className="divide-y divide-line border-y border-line">
+      {items.map((item) => (
+        <div
+          key={item.kicker}
+          className="grid gap-8 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-16"
+        >
+          <Reveal>
+            <p className="text-[1rem] font-bold uppercase tracking-[0.18em] text-muted">{item.kicker}</p>
+            <p className="mt-4 text-[clamp(1.3rem,2vw,1.7rem)] font-medium leading-[1.2] tracking-[-0.03em] text-text">
+              {item.statement}
+            </p>
+            <p className="mt-5 text-[clamp(1rem,1.05vw,1.125rem)] leading-[1.75] text-muted">{item.body}</p>
+            {item.added ? (
+              <div className="mt-8 border-t border-line pt-6">
+                <p className="text-[1rem] font-bold uppercase tracking-[0.18em] text-accent">
+                  {item.added.heading}
+                </p>
+                <ul role="list" className="mt-5 grid gap-3">
+                  {item.added.items.map((line) => (
+                    <li
+                      key={line}
+                      className="flex gap-3 text-[clamp(1rem,1.05vw,1.125rem)] leading-[1.5] text-text"
+                    >
+                      <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </Reveal>
+
+          <Reveal delay={0.06}>
+            <figure>
+              <a
+                href={item.shot.src}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${item.shot.alt} (open full size)`}
+                className="relative block cursor-zoom-in overflow-hidden rounded-[1.4rem] border border-line bg-canvas"
               >
+                <Image
+                  src={item.shot.src}
+                  alt={item.shot.alt}
+                  width={item.shot.width}
+                  height={item.shot.height}
+                  quality={90}
+                  className="h-auto w-full"
+                  sizes="(min-width: 1408px) 46rem, (min-width: 1024px) 56vw, 100vw"
+                />
                 <span
                   aria-hidden="true"
-                  className={cn(
-                    "mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full",
-                    column.tone === "added" ? "bg-accent" : "bg-barMuted"
-                  )}
-                />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+                  className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-text shadow-float sm:hidden"
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" />
+                  </svg>
+                </span>
+              </a>
+              <figcaption className="mt-5">
+                <span className="block text-[1.0625rem] font-medium leading-6 text-text">{item.shot.lead}</span>
+                <span className="mt-2 block text-base leading-[1.75] text-muted">{item.shot.body}</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
       ))}
     </div>
   );
 }
+
 
 export type SegmentMetric = { metric: string; gloss: string; before: string; after: string };
 export type SegmentResult = { segment: string; metrics: SegmentMetric[] };
