@@ -1297,6 +1297,80 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       reflection:
         "Security moved least, and fewer of the people who start it now finish. That is the next thing to fix."
     },
+    nextSlug: "installpros-design-system"
+  },
+  {
+    kind: "experience",
+    slug: "installpros-design-system",
+    title: "InstallPros · Design system",
+    clientOrBrand: "Install Pros U.K.",
+    role: "Product Designer",
+    period: "2026",
+    scope: "Design system, Figma libraries, front-end, documentation",
+    summary: "One set of tokens for a UK installer's landing pages and lead dashboard.",
+    tags: ["Design System", "Figma", "Front-end"],
+    featured: false,
+    href: "/work/installpros-design-system",
+    cardVisual: {
+      type: "image",
+      // The landing page and the dashboard Overview, fitted to 16:11, the card
+      // frame's ratio, with the dashboard still bleeding off the bottom.
+      src: "/projects/installpros-design-system/card-cover.webp",
+      alt: "An InstallPros landing page and its lead dashboard, on the same set of tokens",
+      tone: "paper"
+    },
+    glance: {
+      challenge:
+        "Landing pages that sell to strangers on a phone and a dashboard worked at a desk, in one codebase, each needing its own look.",
+      role: "I designed and built the landing pages and the lead dashboard, and the system under both: tokens, components, two Figma libraries and the documentation.",
+      outcome:
+        "27 of the dashboard's 30 files are built on the system. The landing pages share its tokens, button and field."
+    },
+    businessContext: [
+      "InstallPros installs Starlink, cameras and alarms in the UK. Its landing pages take the paid traffic, and every lead arrives in one dashboard."
+    ],
+    audience: [
+      "Eight in ten landing page visits come from a phone. The dashboard is worked at a desk, with tables, filters and figures that line up."
+    ],
+    strategy: [
+      "One system with two densities instead of two systems: each token has one name and two values, Editorial for the landing pages and Product for the dashboard."
+    ],
+    architecture: {
+      body: [
+        "Components are written once and the density decides how they look. The documentation renders the real components, and two Figma libraries sit on the same names as the code."
+      ]
+    },
+    conversion: [
+      {
+        question: "Why one system and not two?",
+        decision: "One set of token names, with a value per density.",
+        rationale:
+          "The landing pages and the dashboard need different type, control heights and action colours, but the same components. The code asks for --control; the density answers 48 or 44.",
+        tradeoff:
+          "The landing pages only share the foundations so far: the main quote form took paid traffic all day and could not move."
+      }
+    ],
+    visualDirection:
+      "Large type, one action and room to breathe on the landing pages; tables, filters and figures that line up on the dashboard.",
+    finalExperience: [
+      {
+        caption: "The dashboard Overview, built almost entirely from the system's components.",
+        visual: {
+          type: "image",
+          src: "/projects/installpros-design-system/overview.webp",
+          alt: "The dashboard Overview"
+        }
+      }
+    ],
+    outcome: {
+      results: [
+        "27 of the dashboard's 30 files are built on the system.",
+        "The landing pages share its foundations: the tokens, the button and the field.",
+        "Documentation for every component, with the screens that use it today."
+      ],
+      reflection:
+        "16 of the system's 41 files do not reach a screen yet. The next component is worth less than using the ones that exist."
+    },
     nextSlug: "emmvi-growth-platform"
   },
   {

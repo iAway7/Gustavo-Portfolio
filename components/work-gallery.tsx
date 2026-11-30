@@ -24,7 +24,11 @@ const filterLabels: Record<Locale, Record<WorkFilter, string>> = {
 };
 
 function getProjectFilter(project: (typeof projectIndex)[number]): Exclude<WorkFilter, "All"> {
-  if (project.slug === "installpros-technician-app" || project.slug === "agencyhub-platform") {
+  if (
+    project.slug === "installpros-technician-app" ||
+    project.slug === "agencyhub-platform" ||
+    project.slug === "installpros-design-system"
+  ) {
     return "Product";
   }
 

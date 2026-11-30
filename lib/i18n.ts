@@ -115,6 +115,17 @@ export const projectI18n: Record<string, Record<Locale, { title: string; summary
         "Landings para empresas, vehículos y seguridad para el hogar, cada una construida a partir de lo que esos clientes preguntan en el chat, sobre las piezas que ya tenía la landing residencial."
     }
   },
+  "installpros-design-system": {
+    en: {
+      title: "InstallPros · Design system",
+      summary: "One set of tokens for a UK installer's landing pages and lead dashboard."
+    },
+    es: {
+      title: "InstallPros · Sistema de diseño",
+      summary:
+        "Un solo juego de tokens para las landings y el panel de leads de un instalador en Reino Unido."
+    }
+  },
   "emmvi-growth-platform": {
     en: {
       title: "Emmvi",
