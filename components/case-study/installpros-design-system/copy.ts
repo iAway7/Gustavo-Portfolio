@@ -157,7 +157,7 @@ export const COPY: Record<Locale, Copy> = {
         lead: "Fig. 05 · Overview.",
         body: "Built almost entirely from the system's components."
       },
-      body: "27 of the dashboard's 30 files are built on the system. In Figma, the sidebar, the lead row and the lead panel became components before they became screens, so a new screen is assembled rather than drawn.",
+      body: "25 of the dashboard's 29 files are built on the system. In Figma, the sidebar, the lead row and the lead panel became components before they became screens, so a new screen is assembled rather than drawn.",
       leadsAlt:
         "The Leads table: a search, filters for status, service and date, and rows with score, name, contact, city, service, date and status",
       panelAlt:
@@ -197,7 +197,7 @@ export const COPY: Record<Locale, Copy> = {
       rows: [
         {
           title: "Build for use, not for coverage.",
-          body: "16 of the system's 41 files do not reach a screen yet. The documentation says so on every page, but the next component is worth less than using the ones that exist."
+          body: "15 of the system's 41 files do not reach a screen yet. The documentation says so on every page, but the next component is worth less than using the ones that exist."
         },
         {
           title: "Check contrast on tinted backgrounds from day one.",
@@ -278,7 +278,7 @@ export const COPY: Record<Locale, Copy> = {
         lead: "Fig. 05 · Overview.",
         body: "Hecha casi por completo con componentes del sistema."
       },
-      body: "27 de los 30 archivos del panel están construidos con el sistema. En Figma, el menú lateral, la fila de lead y el panel de un lead se hicieron componentes antes que pantallas, así que cada pantalla nueva se arma en vez de dibujarse.",
+      body: "25 de los 29 archivos del panel están construidos con el sistema. En Figma, el menú lateral, la fila de lead y el panel de un lead se hicieron componentes antes que pantallas, así que cada pantalla nueva se arma en vez de dibujarse.",
       leadsAlt:
         "La tabla de Leads: un buscador, filtros por estado, servicio y fecha, y filas con puntuación, nombre, contacto, ciudad, servicio, fecha y estado",
       panelAlt:
@@ -318,7 +318,7 @@ export const COPY: Record<Locale, Copy> = {
       rows: [
         {
           title: "Construir para que se use, no para cubrirlo todo.",
-          body: "16 de los 41 archivos del sistema todavía no llegan a ninguna pantalla. La documentación lo dice en cada página, pero el próximo componente vale menos que usar los que ya existen."
+          body: "15 de los 41 archivos del sistema todavía no llegan a ninguna pantalla. La documentación lo dice en cada página, pero el próximo componente vale menos que usar los que ya existen."
         },
         {
           title: "Revisar el contraste sobre fondos teñidos desde el primer día.",
