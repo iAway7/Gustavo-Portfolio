@@ -37,6 +37,9 @@ export type ComponentRow = {
   shot: keyof typeof SHOT;
 };
 
+/** One interaction demo: the decision in words, the demo itself is live. */
+export type InteractionRow = { kicker: string; statement: string; body: string };
+
 type Copy = {
   openFull: string;
   hero: {
@@ -68,6 +71,17 @@ type Copy = {
     part: string;
     label: string;
     title: string;
+    /** `**bold**` and `` `code` `` are rendered inline. */
+    body: string[];
+    /** In order: button, select, switch, field, curve. */
+    demos: InteractionRow[];
+    stage: { editorial: string; product: string; system: string; browser: string; play: string };
+    reducedMotion: string;
+  };
+  part04: {
+    part: string;
+    label: string;
+    title: string;
     overviewAlt: string;
     overviewCaption: Caption;
     body: string;
@@ -75,7 +89,7 @@ type Copy = {
     panelAlt: string;
     pairCaption: Caption;
   };
-  part04: {
+  part05: {
     part: string;
     label: string;
     title: string;
@@ -149,12 +163,57 @@ export const COPY: Record<Locale, Copy> = {
     },
     part03: {
       part: "Part 03",
+      label: "How it responds",
+      title: "Every state is designed, not left to the browser.",
+      body: [
+        "Hover, keyboard focus, open, selected, error: each state is part of the component, and holds in both densities. Colour changes take `--motion-quick`, 200 ms, with no curve, because a fade that short doesn't show one. In Editorial, anything that moves or resizes takes one curve, `cubic-bezier(0.16, 1, 0.3, 1)`.",
+        "Below, the system's components rebuilt on this page with the same tokens and timings. Hover them, click them, or reach them with Tab."
+      ],
+      demos: [
+        {
+          kicker: "Fig. 05 · Button",
+          statement: "Hover darkens the fill instead of fading it, so the button keeps its weight on any background.",
+          body: "The focus ring only shows from the keyboard: solid, set off from the button, in the neutral selection colour, because a red ring on a red button can't be read. Press Tab to see it."
+        },
+        {
+          kicker: "Fig. 06 · Select",
+          statement: "The list fades in 4 px below the field, on the one shadow made for dropdowns.",
+          body: "Dropdowns are the only layer with no dark backdrop behind them, so the shadow does the separating. The tick has its space kept, so the label never shifts when the value changes. Arrow keys move, Enter picks, and Escape closes and returns focus to the field."
+        },
+        {
+          kicker: "Fig. 07 · Switch",
+          statement: "On is the selection colour, never green or brand red.",
+          body: "The thumb's position carries the state; the colour only reinforces it. Off is a mid grey, so the track keeps 3:1 contrast against the page. The label says what the switch controls, and the switch itself announces whether it's on, instead of writing the state into its name."
+        },
+        {
+          kicker: "Fig. 08 · Field",
+          statement: "Focus darkens the border and adds a soft ring. An error turns both red, and is announced, not only shown.",
+          body: "The text stays at 16 px in both densities: below that, iOS zooms the whole page when a field takes focus."
+        },
+        {
+          kicker: "Fig. 09 · The curve",
+          statement: "Anything that moves does most of its travel early, then settles gently.",
+          body: "Cards on the landing pages lift 5 px over 450 ms on this curve. The browser's own ease-out is flatter and makes the same 450 ms feel slow. Play both to compare."
+        }
+      ],
+      stage: {
+        editorial: "Editorial",
+        product: "Product",
+        system: "The system's curve",
+        browser: "The browser's ease-out",
+        play: "Play"
+      },
+      reducedMotion:
+        "With reduced motion turned on in the operating system, every transition collapses to 0.01 ms, here and in the system."
+    },
+    part04: {
+      part: "Part 04",
       label: "The system builds the dashboard",
       title: "The main screens are made from the same components, in code and in Figma.",
       overviewAlt:
         "The dashboard Overview: leads in the last 7 days with a 14-day chart, today and the last 30 days, and a table of leads by landing page",
       overviewCaption: {
-        lead: "Fig. 05 · Overview.",
+        lead: "Fig. 10 · Overview.",
         body: "Built almost entirely from the system's components."
       },
       body: "25 of the dashboard's 29 files are built on the system. In Figma, the sidebar, the lead row and the lead panel became components before they became screens, so a new screen is assembled rather than drawn.",
@@ -162,15 +221,15 @@ export const COPY: Record<Locale, Copy> = {
         "The Leads table: a search, filters for status, service and date, and rows with score, name, contact, city, service, date and status",
       panelAlt:
         "A lead's panel open over the Leads table: contact, address, property, photos, property intelligence and attribution",
-      pairCaption: { lead: "Fig. 06 and 07 · Leads, and an open lead." }
+      pairCaption: { lead: "Fig. 11 and 12 · Leads, and an open lead." }
     },
-    part04: {
-      part: "Part 04",
+    part05: {
+      part: "Part 05",
       label: "How it stays true",
       title: "A system nobody can read, or one that claims more than it does, stops being used.",
       alt: "The Button page in the documentation: which products it belongs to, where it is in production, and its variants in the dashboard and landing page densities",
       caption: {
-        lead: "Fig. 08 · The documentation.",
+        lead: "Fig. 13 · The documentation.",
         body: "The real Button, the same import production uses, in both densities."
       },
       rows: [
@@ -270,12 +329,57 @@ export const COPY: Record<Locale, Copy> = {
     },
     part03: {
       part: "Parte 03",
+      label: "Cómo responde",
+      title: "Cada estado está diseñado, no se deja al navegador.",
+      body: [
+        "Hover, foco de teclado, abierto, seleccionado, error: cada estado es parte del componente y se mantiene en las dos densidades. Los cambios de color tardan `--motion-quick`, 200 ms, sin curva, porque en un fundido tan corto no se nota. En Editorial, todo lo que se mueve o cambia de tamaño usa una sola curva, `cubic-bezier(0.16, 1, 0.3, 1)`.",
+        "Abajo, componentes del sistema reconstruidos en esta página con los mismos tokens y tiempos. Pasa el ratón, haz clic o recórrelos con Tab."
+      ],
+      demos: [
+        {
+          kicker: "Fig. 05 · Botón",
+          statement: "El hover oscurece el relleno en vez de volverlo transparente, así el botón no pierde peso sobre ningún fondo.",
+          body: "El anillo de foco solo aparece con el teclado: sólido, separado del botón y en el color neutro de selección, porque un anillo rojo sobre un botón rojo no se lee. Pulsa Tab para verlo."
+        },
+        {
+          kicker: "Fig. 06 · Select",
+          statement: "La lista aparece con un fundido, 4 px por debajo del campo, sobre la única sombra pensada para desplegables.",
+          body: "Los desplegables son la única capa sin un fondo oscuro detrás, así que es la sombra la que separa. El check tiene su espacio reservado, así el texto no se mueve cuando cambia el valor. Las flechas mueven, Enter elige y Escape cierra y devuelve el foco al campo."
+        },
+        {
+          kicker: "Fig. 07 · Switch",
+          statement: "Encendido usa el color de selección, nunca verde ni rojo de marca.",
+          body: "La posición del círculo dice el estado y el color solo lo refuerza. Apagado es un gris medio, para que el riel mantenga un contraste de 3:1 con la página. La etiqueta dice qué controla, y es el propio switch el que anuncia si está encendido, en vez de escribir el estado en su nombre."
+        },
+        {
+          kicker: "Fig. 08 · Campo",
+          statement: "El foco oscurece el borde y suma un anillo suave. Un error vuelve rojos los dos, y se anuncia, no solo se ve.",
+          body: "El texto se queda en 16 px en las dos densidades: por debajo de eso, iOS hace zoom en toda la página cuando un campo recibe el foco."
+        },
+        {
+          kicker: "Fig. 09 · La curva",
+          statement: "Todo lo que se mueve hace casi todo su recorrido al principio y después se asienta despacio.",
+          body: "Las tarjetas de las landings suben 5 px en 450 ms con esta curva. El ease-out del navegador es más plano y hace que los mismos 450 ms se sientan lentos. Reprodúcelas para comparar."
+        }
+      ],
+      stage: {
+        editorial: "Editorial",
+        product: "Product",
+        system: "La curva del sistema",
+        browser: "El ease-out del navegador",
+        play: "Reproducir"
+      },
+      reducedMotion:
+        "Con el movimiento reducido activado en el sistema operativo, cada transición baja a 0,01 ms, aquí y en el sistema."
+    },
+    part04: {
+      part: "Parte 04",
       label: "El sistema construye el panel",
       title: "Las pantallas principales están hechas con los mismos componentes, en código y en Figma.",
       overviewAlt:
         "La Overview del panel: leads de los últimos 7 días con un gráfico de 14 días, hoy y los últimos 30 días, y una tabla de leads por landing",
       overviewCaption: {
-        lead: "Fig. 05 · Overview.",
+        lead: "Fig. 10 · Overview.",
         body: "Hecha casi por completo con componentes del sistema."
       },
       body: "25 de los 29 archivos del panel están construidos con el sistema. En Figma, el menú lateral, la fila de lead y el panel de un lead se hicieron componentes antes que pantallas, así que cada pantalla nueva se arma en vez de dibujarse.",
@@ -283,15 +387,15 @@ export const COPY: Record<Locale, Copy> = {
         "La tabla de Leads: un buscador, filtros por estado, servicio y fecha, y filas con puntuación, nombre, contacto, ciudad, servicio, fecha y estado",
       panelAlt:
         "El panel de un lead abierto sobre la tabla de Leads: contacto, dirección, propiedad, fotos, información de la propiedad y atribución",
-      pairCaption: { lead: "Fig. 06 y 07 · Leads, y un lead abierto." }
+      pairCaption: { lead: "Fig. 11 y 12 · Leads, y un lead abierto." }
     },
-    part04: {
-      part: "Parte 04",
+    part05: {
+      part: "Parte 05",
       label: "Cómo se mantiene",
       title: "Un sistema que nadie puede leer, o que dice más de lo que hace, deja de usarse.",
       alt: "La página del botón en la documentación: a qué productos pertenece, dónde está en producción y sus variantes en las densidades del panel y de las landings",
       caption: {
-        lead: "Fig. 08 · La documentación.",
+        lead: "Fig. 13 · La documentación.",
         body: "El botón real, el mismo import que usa producción, en las dos densidades."
       },
       rows: [

@@ -1,0 +1,382 @@
+/*
+ * The InstallPros system's interaction states, rebuilt for the case study.
+ * Every value is copied from get-installpros (src/app/globals.css and
+ * src/components/system/*), November 2026. As in the system, each density is
+ * one wrapper class that answers the same token names with its own values;
+ * the component classes below only ever read the names.
+ */
+
+.editorial {
+  --font: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --background: #ffffff;
+  --foreground: #171717;
+  --muted: #666666;
+  --primary: #c70505;
+  --primary-hover: #aa0909; /* --brand-hover, red-700 */
+  --secondary: #f9fafb;
+  --border: #ebebeb;
+  --field: #d4d4d4;
+  --field-hover: #7d7d7d;
+  --selection: #171717;
+  --selection-border: #4d4d4d;
+  --selection-soft: rgb(23 23 23 / 0.15);
+  --error: #dc2828;
+  --error-soft: rgb(220 40 40 / 0.2);
+  --control: 48px;
+  --radius: 12px;
+  --text-body: 16px;
+  --text-entry: 16px;
+  --button-size: 12px;
+  --button-weight: 700;
+  --button-tracking: -0.2px;
+  --button-case: uppercase;
+  /* --ease-out is defined in .theme-editorial only. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product {
+  --font: var(--font-sans), ui-sans-serif, system-ui, sans-serif; /* Geist */
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #71717b;
+  --primary: #18181b;
+  --primary-hover: #27272a;
+  --secondary: #f4f4f5;
+  --border: #e4e4e7;
+  --field: #d4d4d8;
+  --field-hover: #71717b;
+  --selection: #18181b;
+  --selection-border: #27272a;
+  --selection-soft: rgb(24 24 27 / 0.15);
+  --error: #dc2828;
+  --error-soft: rgb(220 40 40 / 0.2);
+  --control: 44px;
+  --radius: 10px;
+  --text-body: 14px;
+  --text-entry: 16px; /* stays at 16: below it iOS zooms on focus */
+  --button-size: 13px;
+  --button-weight: 600;
+  --button-tracking: 0;
+  --button-case: none;
+  /* ease-ds has no --ease-out to read in Product, so it runs on the
+     browser's default curve. */
+  --ease: ease;
+}
+
+.editorial,
+.product {
+  font-family: var(--font);
+  color: var(--foreground);
+}
+
+/* The portfolio draws its own focus outline on every button and input. Inside
+   the demos the system's rings below replace it. */
+.editorial :focus-visible,
+.product :focus-visible {
+  outline: none;
+}
+
+/* ---- Button: transition-all duration-quick ease-ds, focus-ring-solid ---- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--control);
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: var(--button-size);
+  font-weight: var(--button-weight);
+  line-height: 1.3;
+  letter-spacing: var(--button-tracking);
+  text-transform: var(--button-case);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: all 200ms var(--ease);
+}
+
+.button:focus-visible {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--selection);
+}
+
+.primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.primary:hover {
+  background: var(--primary-hover);
+}
+
+.secondary {
+  background: color-mix(in srgb, var(--secondary) 80%, transparent);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.secondary:hover {
+  background: var(--secondary);
+}
+
+/* ---- Field: transition-colors duration-quick, .focus-ring ---- */
+
+.field {
+  display: flex;
+  width: 100%;
+  height: var(--control);
+  padding: 0 20px;
+  border: 1.5px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font);
+  font-size: var(--text-entry);
+  line-height: 1.5;
+  outline: none;
+  transition-property: color, background-color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.field::placeholder {
+  color: var(--muted);
+}
+
+.field:focus-visible {
+  border-color: var(--selection-border);
+  box-shadow: 0 0 0 2px var(--selection-soft);
+}
+
+.field[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field[aria-invalid="true"]:focus-visible {
+  border-color: var(--error);
+  box-shadow: 0 0 0 2px var(--error-soft);
+}
+
+.error {
+  margin-top: 6px;
+  color: var(--error);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ---- Select: trigger on .focus-ring, content fades in on shadow-popover ---- */
+
+.select {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--control);
+  padding: 8px 12px;
+  border: 1.5px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font);
+  font-size: var(--text-entry);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.trigger:focus-visible {
+  border-color: var(--selection-border);
+  box-shadow: 0 0 0 2px var(--selection-soft);
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  opacity: 0.5;
+}
+
+.content {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  transform: translateY(4px); /* data-[side=bottom]:translate-y-1 */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  outline: none;
+  animation: fade-in 150ms ease both;
+}
+
+.content[data-state="closed"] {
+  animation: fade-out 150ms ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 8px 8px 32px;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.item:focus {
+  background: var(--secondary);
+}
+
+/* The tick sits in reserved space, so the label does not move on select. */
+.tick {
+  position: absolute;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Switch: track transition-colors, thumb transition-transform ease-ds ---- */
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.switchRow + .switchRow {
+  border-top: 1px solid var(--border);
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--field-hover);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--selection);
+}
+
+.switch:focus-visible {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--selection);
+}
+
+.thumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  pointer-events: none;
+  transform: translateX(2px);
+  transition: transform 200ms var(--ease);
+}
+
+.switch[aria-checked="true"] .thumb {
+  transform: translateX(22px);
+}
+
+/* ---- The curve: two dots over the same 450 ms ---- */
+
+.track {
+  position: relative;
+  height: 44px;
+  border-radius: 999px;
+  background: #f2f1ec;
+}
+
+.dot {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #171717;
+  transition-property: left;
+  transition-duration: 450ms; /* --motion-card */
+}
+
+.dot[data-end="true"] {
+  left: calc(100% - 38px);
+}
+
+.dotSystem {
+  background: #c70505;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dotBrowser {
+  transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .field,
+  .switch,
+  .thumb,
+  .dot {
+    transition-duration: 0.01ms !important;
+  }
+
+  .content,
+  .content[data-state="closed"] {
+    animation-duration: 0.01ms !important;
+  }
+}

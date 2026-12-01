@@ -1313,10 +1313,10 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     href: "/work/installpros-design-system",
     cardVisual: {
       type: "image",
-      // The landing page and the dashboard Overview, fitted to 16:11, the card
-      // frame's ratio, with the dashboard still bleeding off the bottom.
+      // The system as three stacked layers (tokens, components, pages),
+      // composed at 16:11, the card frame's ratio.
       src: "/projects/installpros-design-system/card-cover.webp",
-      alt: "An InstallPros landing page and its lead dashboard, on the same set of tokens",
+      alt: "The design system as three stacked layers: tokens (colours and both typefaces), components (a stat, buttons at both densities, status pills) and pages (a landing page and the lead dashboard)",
       tone: "paper"
     },
     glance: {
