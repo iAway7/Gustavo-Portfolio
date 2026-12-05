@@ -1466,8 +1466,81 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       reflection:
         "Emmvi is the project where I hold every corner of the triangle (users, business, technology) with no one to hand a problem to. The discipline it forces, deciding what not to build, is the most transferable thing it has taught me."
     },
-    nextSlug: "installpros-technician-app",
+    nextSlug: "faxies",
     deckUrl: "/docs/emmvi-case-study.pdf"
+  },
+  {
+    kind: "experience",
+    slug: "faxies",
+    title: "Faxies",
+    clientOrBrand: "Faxies",
+    role: "Product & design lead",
+    period: "2026",
+    scope: "Product, UX/UI, UX writing, brand & iOS app",
+    summary:
+      "An online fax service for the US, taken from brief to launch around three promises: the price before anything else, a charge only if the fax arrives, and proof that it did.",
+    tags: ["0 to 1", "Product Design", "UX Writing"],
+    featured: false,
+    href: "/work/faxies",
+    cardVisual: {
+      type: "image",
+      // The live home page, cropped to 16:11, the card frame's ratio.
+      src: "/projects/faxies/card-cover.webp",
+      alt: "The Faxies home page: “Pay per fax. Proof it landed.” next to the card that asks for the fax number and the document",
+      tone: "paper"
+    },
+    glance: {
+      challenge:
+        "People who send a fax now and then meet services that ask for an account first and hide the price behind a trial that turns into a subscription.",
+      role: "I took Faxies from brief to launch and led product and design: the flow, the pricing, every line of interface copy, the brand and the iPhone app.",
+      outcome:
+        "Live at faxies.com since 1 November 2026: a three-step send, a charge only on delivery, and a receipt as proof."
+    },
+    businessContext: [
+      "Faxies is an online fax service for the US. It sends to the US and Canada, at $2.99 a fax for up to 25 pages, with optional plans for a fax number of your own."
+    ],
+    audience: [
+      "People who fax now and then: to the IRS, a doctor, an insurer or a bank, often in a hurry and from a phone."
+    ],
+    strategy: [
+      "Three promises every screen has to keep: the price before anything else, a charge only if the fax arrives, and proof that it did."
+    ],
+    architecture: {
+      body: [
+        "The send flow went from six steps to three in three weeks, folding every step that only repeated another into it."
+      ]
+    },
+    conversion: [
+      {
+        question: "Why hold the card instead of charging and refunding?",
+        decision: "The card is held when you pay and charged only when the fax is delivered.",
+        rationale:
+          "A refund takes days and reads as a broken promise. A released hold means nothing was ever charged.",
+        tradeoff:
+          "Every status and every failure has to say where the money stands, so each one ends with a fixed sentence about it."
+      }
+    ],
+    visualDirection:
+      "Plain and exact: the interface quotes the price, the status and the money in the same words everywhere.",
+    finalExperience: [
+      {
+        caption: "The home page: the price and the first step of the fax, before an account or a card.",
+        visual: {
+          type: "image",
+          src: "/projects/faxies/home-desktop.webp",
+          alt: "The Faxies home page"
+        }
+      }
+    ],
+    outcome: {
+      results: [
+        "Live at faxies.com since 1 November 2026.",
+        "A three-step send, a hold on the card released if the fax fails, and a delivery receipt as a page and a PDF.",
+        "An iPhone app built on the same flow, not yet on the App Store."
+      ],
+      reflection: "The product keeps its three promises. The work now is getting it in front of the people who need to send a fax."
+    },
+    nextSlug: "installpros-technician-app"
   }
 ];
 

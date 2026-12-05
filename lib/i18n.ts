@@ -115,6 +115,18 @@ export const projectI18n: Record<string, Record<Locale, { title: string; summary
         "Landings para empresas, vehículos y seguridad para el hogar, cada una construida a partir de lo que esos clientes preguntan en el chat, sobre las piezas que ya tenía la landing residencial."
     }
   },
+  faxies: {
+    en: {
+      title: "Faxies",
+      summary:
+        "An online fax service for the US, taken from brief to launch around three promises: the price before anything else, a charge only if the fax arrives, and proof that it did."
+    },
+    es: {
+      title: "Faxies",
+      summary:
+        "Un servicio de fax online para EE. UU., llevado del brief al lanzamiento alrededor de tres promesas: el precio antes que nada, el cobro solo si el fax llega y la prueba de que llegó."
+    }
+  },
   "installpros-design-system": {
     en: {
       title: "InstallPros · Design system",
