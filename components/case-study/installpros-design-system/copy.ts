@@ -10,11 +10,11 @@ const IMG = "/projects/installpros-design-system";
  * Every name, email, phone and address on the dashboard screens is invented.
  */
 export const SHOT = {
-  cover: { src: `${IMG}/cover.webp`, width: 2400, height: 1500 },
+  cover: { src: `${IMG}/cover-2.webp`, width: 2400, height: 1500 },
   tokens: { src: `${IMG}/tokens.webp`, width: 2320, height: 1257 },
   stat: { src: `${IMG}/stat.webp`, width: 1904, height: 694 },
   pills: { src: `${IMG}/status-pills.webp`, width: 1174, height: 216 },
-  overview: { src: `${IMG}/overview.webp`, width: 2400, height: 1717 },
+  overview: { src: `${IMG}/overview-2.webp`, width: 2400, height: 1500 },
   leads: { src: `${IMG}/leads.webp`, width: 2400, height: 1633 },
   leadPanel: { src: `${IMG}/lead-panel.webp`, width: 2400, height: 1633 },
   docs: { src: `${IMG}/docs.webp`, width: 2400, height: 1417 }
@@ -211,12 +211,12 @@ export const COPY: Record<Locale, Copy> = {
       label: "The system builds the dashboard",
       title: "The main screens are made from the same components, in code and in Figma.",
       overviewAlt:
-        "The dashboard Overview: leads in the last 7 days with a 14-day chart, today and the last 30 days, and a table of leads by landing page",
+        "The dashboard Overview: the date range top right, leads, visitors and visitor to lead rate with their change, a chart against the period before, and leads by landing page",
       overviewCaption: {
         lead: "Fig. 10 · Overview.",
         body: "Built almost entirely from the system's components."
       },
-      body: "25 of the dashboard's 29 files are built on the system. In Figma, the sidebar, the lead row and the lead panel became components before they became screens, so a new screen is assembled rather than drawn.",
+      body: "26 of the dashboard's 30 files are built on the system. In Figma, the sidebar, the lead row and the lead panel became components before they became screens, so a new screen is assembled rather than drawn.",
       leadsAlt:
         "The Leads table: a search, filters for status, service and date, and rows with score, name, contact, city, service, date and status",
       panelAlt:
@@ -256,7 +256,7 @@ export const COPY: Record<Locale, Copy> = {
       rows: [
         {
           title: "Build for use, not for coverage.",
-          body: "15 of the system's 41 files do not reach a screen yet. The documentation says so on every page, but the next component is worth less than using the ones that exist."
+          body: "15 of the system's 42 files do not reach a screen yet. The documentation says so on every page, but the next component is worth less than using the ones that exist."
         },
         {
           title: "Check contrast on tinted backgrounds from day one.",
@@ -377,12 +377,12 @@ export const COPY: Record<Locale, Copy> = {
       label: "El sistema construye el panel",
       title: "Las pantallas principales están hechas con los mismos componentes, en código y en Figma.",
       overviewAlt:
-        "La Overview del panel: leads de los últimos 7 días con un gráfico de 14 días, hoy y los últimos 30 días, y una tabla de leads por landing",
+        "La Overview del panel: el rango de fechas arriba a la derecha, leads, visitantes y tasa de visitante a lead con su cambio, un gráfico contra el período anterior y los leads por landing",
       overviewCaption: {
         lead: "Fig. 10 · Overview.",
         body: "Hecha casi por completo con componentes del sistema."
       },
-      body: "25 de los 29 archivos del panel están construidos con el sistema. En Figma, el menú lateral, la fila de lead y el panel de un lead se hicieron componentes antes que pantallas, así que cada pantalla nueva se arma en vez de dibujarse.",
+      body: "26 de los 30 archivos del panel están construidos con el sistema. En Figma, el menú lateral, la fila de lead y el panel de un lead se hicieron componentes antes que pantallas, así que cada pantalla nueva se arma en vez de dibujarse.",
       leadsAlt:
         "La tabla de Leads: un buscador, filtros por estado, servicio y fecha, y filas con puntuación, nombre, contacto, ciudad, servicio, fecha y estado",
       panelAlt:
@@ -422,7 +422,7 @@ export const COPY: Record<Locale, Copy> = {
       rows: [
         {
           title: "Construir para que se use, no para cubrirlo todo.",
-          body: "15 de los 41 archivos del sistema todavía no llegan a ninguna pantalla. La documentación lo dice en cada página, pero el próximo componente vale menos que usar los que ya existen."
+          body: "15 de los 42 archivos del sistema todavía no llegan a ninguna pantalla. La documentación lo dice en cada página, pero el próximo componente vale menos que usar los que ya existen."
         },
         {
           title: "Revisar el contraste sobre fondos teñidos desde el primer día.",
