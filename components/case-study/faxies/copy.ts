@@ -25,10 +25,10 @@ export const SHOT = {
   reviewAfter: { src: `${IMG}/review-after-phone.webp`, width: 780, height: 990 },
   sending: { src: `${IMG}/sending-phone.webp`, width: 780, height: 1328 },
   retrying: { src: `${IMG}/retrying-phone.webp`, width: 780, height: 1328 },
-  iosDesignFaxes: { src: `${IMG}/ios-design-faxes.webp`, width: 780, height: 1688 },
-  iosBuiltFaxes: { src: `${IMG}/ios-built-faxes.webp`, width: 780, height: 1688 },
-  iosDesignDelivered: { src: `${IMG}/ios-design-delivered.webp`, width: 780, height: 1688 },
-  iosBuiltDelivered: { src: `${IMG}/ios-built-delivered.webp`, width: 780, height: 1688 }
+  iosDesignFaxes: { src: `${IMG}/ios-design-faxes-2.webp`, width: 780, height: 1688 },
+  iosBuiltFaxes: { src: `${IMG}/ios-built-faxes-2.webp`, width: 780, height: 1688 },
+  iosDesignDelivered: { src: `${IMG}/ios-design-delivered-2.webp`, width: 780, height: 1688 },
+  iosBuiltDelivered: { src: `${IMG}/ios-built-delivered-2.webp`, width: 780, height: 1688 }
 } as const;
 
 type Frame = { url: string; alt: string; lead: string; body: string };
