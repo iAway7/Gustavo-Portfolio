@@ -1315,7 +1315,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       type: "image",
       // The system as three stacked layers (tokens, components, pages),
       // composed at 16:11, the card frame's ratio.
-      src: "/projects/installpros-design-system/card-cover.webp",
+      src: "/projects/installpros-design-system/card-cover-2.webp",
       alt: "The design system as three stacked layers: tokens (colours and both typefaces), components (a stat, buttons at both densities, status pills) and pages (a landing page and the lead dashboard)",
       tone: "paper"
     },
@@ -1324,7 +1324,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
         "Landing pages that sell to strangers on a phone and a dashboard worked at a desk, in one codebase, each needing its own look.",
       role: "I designed and built the landing pages and the lead dashboard, and the system under both: tokens, components, two Figma libraries and the documentation.",
       outcome:
-        "25 of the dashboard's 29 files are built on the system. The landing pages share its tokens, button and field."
+        "26 of the dashboard's 30 files are built on the system. The landing pages share its tokens, button and field."
     },
     businessContext: [
       "InstallPros installs Starlink, cameras and alarms in the UK. Its landing pages take the paid traffic, and every lead arrives in one dashboard."
@@ -1357,19 +1357,19 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
         caption: "The dashboard Overview, built almost entirely from the system's components.",
         visual: {
           type: "image",
-          src: "/projects/installpros-design-system/overview.webp",
+          src: "/projects/installpros-design-system/overview-2.webp",
           alt: "The dashboard Overview"
         }
       }
     ],
     outcome: {
       results: [
-        "25 of the dashboard's 29 files are built on the system.",
+        "26 of the dashboard's 30 files are built on the system.",
         "The landing pages share its foundations: the tokens, the button and the field.",
         "Documentation for every component, with the screens that use it today."
       ],
       reflection:
-        "15 of the system's 41 files do not reach a screen yet. The next component is worth less than using the ones that exist."
+        "15 of the system's 42 files do not reach a screen yet. The next component is worth less than using the ones that exist."
     },
     nextSlug: "emmvi-growth-platform"
   },
