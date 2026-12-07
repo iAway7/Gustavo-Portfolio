@@ -269,15 +269,8 @@ export function FaxiesCaseStudy({
 
       {/* Closing */}
       <Band>
-        <Reveal>
-          <p className="section-label">{c.closing.label}</p>
-        </Reveal>
-        <div className="mt-6">
-          <PullStatement lead={c.closing.status} follow={c.closing.next} />
-        </div>
-
         {nextProject ? (
-          <Reveal className="mt-16">
+          <Reveal>
             <p className="section-label">{c.closing.nextProject}</p>
             <MagneticLink
               href={nextProject.href}

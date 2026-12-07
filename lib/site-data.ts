@@ -1494,7 +1494,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
         "People who send a fax now and then meet services that ask for an account first and hide the price behind a trial that turns into a subscription.",
       role: "I took Faxies from brief to launch and led product and design: the flow, the pricing, every line of interface copy, the brand and the iPhone app.",
       outcome:
-        "Live at faxies.com since 1 November 2026: a three-step send, a charge only on delivery, and a receipt as proof."
+        "A three-step send, a charge only on delivery, and a receipt as proof."
     },
     businessContext: [
       "Faxies is an online fax service for the US. It sends to the US and Canada, at $2.99 a fax for up to 25 pages, with optional plans for a fax number of your own."
@@ -1534,11 +1534,10 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     ],
     outcome: {
       results: [
-        "Live at faxies.com since 1 November 2026.",
         "A three-step send, a hold on the card released if the fax fails, and a delivery receipt as a page and a PDF.",
         "An iPhone app built on the same flow, not yet on the App Store."
       ],
-      reflection: "The product keeps its three promises. The work now is getting it in front of the people who need to send a fax."
+      reflection: "The product keeps its three promises."
     },
     nextSlug: "installpros-technician-app"
   }

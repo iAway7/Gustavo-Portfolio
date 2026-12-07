@@ -89,9 +89,6 @@ type Copy = {
     bug: string;
   };
   closing: {
-    label: string;
-    status: string;
-    next: string;
     nextProject: string;
     footnote: string;
   };
@@ -331,9 +328,6 @@ export const COPY: Record<Locale, Copy> = {
       bug: "Checking the build turned up one bug: after paying, “Open Faxies” went back to the previous fax instead of the new one. It took one line to fix."
     },
     closing: {
-      label: "Where it stands",
-      status: "Faxies has been live at faxies.com since 1 November 2026.",
-      next: "The product keeps its three promises. The work now is getting it in front of the people who need to send a fax.",
       nextProject: "Next project",
       footnote:
         "Screens captured in a test environment with test data. The fax numbers are 555-01xx, reserved for fiction. Faxies sends to the US and Canada. The iPhone app runs in the simulator and isn't on the App Store."
@@ -572,9 +566,6 @@ export const COPY: Record<Locale, Copy> = {
       bug: "Al revisar la build apareció un fallo: después de pagar, “Open Faxies” volvía al fax anterior en lugar del nuevo. Se arregló con una línea."
     },
     closing: {
-      label: "Dónde está hoy",
-      status: "Faxies está en línea en faxies.com desde el 1 de noviembre de 2026.",
-      next: "El producto cumple sus tres promesas. El trabajo ahora es que llegue a la gente que necesita mandar un fax.",
       nextProject: "Siguiente proyecto",
       footnote:
         "Capturas hechas en un entorno de pruebas, con datos de prueba. Los números de fax son 555-01xx, reservados para la ficción. Faxies manda faxes a EE. UU. y Canadá. La app de iPhone funciona en el simulador y no está en el App Store."
