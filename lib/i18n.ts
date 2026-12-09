@@ -127,6 +127,18 @@ export const projectI18n: Record<string, Record<Locale, { title: string; summary
         "Un servicio de fax online para EE. UU., llevado del brief al lanzamiento alrededor de tres promesas: el precio antes que nada, el cobro solo si el fax llega y la prueba de que llegó."
     }
   },
+  "faxies-iphone": {
+    en: {
+      title: "Faxies for iPhone",
+      summary:
+        "The Faxies app for iPhone, from a 13-screen design to a working build: the same price, hold and receipt as the web, plus sharing from Photos."
+    },
+    es: {
+      title: "Faxies para iPhone",
+      summary:
+        "La app de Faxies para iPhone, de un diseño de 13 pantallas a una build que funciona: el mismo precio, la misma retención y el mismo justificante que la web, y además compartir desde Fotos."
+    }
+  },
   "installpros-design-system": {
     en: {
       title: "InstallPros · Design system",

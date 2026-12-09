@@ -28,7 +28,8 @@ function getProjectFilter(project: (typeof projectIndex)[number]): Exclude<WorkF
     project.slug === "installpros-technician-app" ||
     project.slug === "agencyhub-platform" ||
     project.slug === "installpros-design-system" ||
-    project.slug === "faxies"
+    project.slug === "faxies" ||
+    project.slug === "faxies-iphone"
   ) {
     return "Product";
   }

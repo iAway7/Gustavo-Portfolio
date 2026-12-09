@@ -4,6 +4,7 @@ import { BrowserFrame } from "@/components/case-study/emmvi/browser-frame";
 import { COPY, SHOT } from "@/components/case-study/faxies/copy";
 import {
   FailureLedger,
+  MeasureLedger,
   PhoneFigures,
   PromiseLedger,
   StepEvolution
@@ -20,6 +21,8 @@ const PARA = "text-[clamp(1rem,1.05vw,1.125rem)] leading-[1.75] text-muted";
 const STANDFIRST = "text-[clamp(1.125rem,1.6vw,1.5rem)] leading-[1.5] text-muted";
 /** The desktop captures are a full 1440 × 928 viewport. */
 const DESKTOP = "aspect-[1440/928]";
+const LINK =
+  "inline-flex underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent";
 
 /** Alternating band, the same rhythm as the other case studies. */
 function Band({ tinted = false, children }: { tinted?: boolean; children: ReactNode }) {
@@ -90,18 +93,27 @@ export function FaxiesCaseStudy({
           </Reveal>
 
           <Reveal delay={0.06} className="mt-12">
-            <dl className="grid gap-y-8 border-y border-line py-8 sm:grid-cols-3">
-              {c.hero.meta.map(([label, value], index) => (
+            {/* Four fields, so one row from lg up, as on the design system case. */}
+            <dl className="grid gap-y-8 border-y border-line py-8 lg:grid-cols-4">
+              {c.hero.meta.map(([label, value, href], index) => (
                 <div
                   key={label}
                   className={cn(
-                    "sm:px-8",
-                    index > 0 && "sm:border-l sm:border-line",
-                    index === 0 && "sm:pl-0"
+                    "lg:px-8",
+                    index > 0 && "lg:border-l lg:border-line",
+                    index === 0 && "lg:pl-0"
                   )}
                 >
                   <dt className="section-label">{label}</dt>
-                  <dd className="mt-3 text-base text-text">{value}</dd>
+                  <dd className="mt-3 text-base text-text">
+                    {href ? (
+                      <a href={href} target="_blank" rel="noreferrer" className={LINK}>
+                        {value}
+                      </a>
+                    ) : (
+                      value
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -251,19 +263,14 @@ export function FaxiesCaseStudy({
           ))}
         </Reveal>
 
-        {c.part05.pairs.map(([design, built], index) => (
-          <ComparisonPanel
-            key={design.figure}
-            // The panel's own fill is the band's tint; white keeps it visible here.
-            className={index === 0 ? "mt-12 !bg-canvas" : "mt-8 !bg-canvas"}
-            portrait
-            before={design}
-            after={built}
-          />
-        ))}
+        <div className="mt-8 max-w-[56rem]">
+          <MeasureLedger items={c.part05.measures} />
+        </div>
 
-        <Reveal className="mt-12 max-w-[44rem]">
-          <p className={PARA}>{c.part05.bug}</p>
+        <Reveal className="mt-10 max-w-[44rem]">
+          <p className={PARA}>
+            <span className="font-medium text-text">{c.part05.rule.lead}</span> {c.part05.rule.body}
+          </p>
         </Reveal>
       </Band>
 

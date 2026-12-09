@@ -1476,7 +1476,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     clientOrBrand: "Faxies",
     role: "Product & design lead",
     period: "2026",
-    scope: "Product, UX/UI, UX writing, brand & iOS app",
+    scope: "Product, UX/UI, UX writing, brand",
     summary:
       "An online fax service for the US, taken from brief to launch around three promises: the price before anything else, a charge only if the fax arrives, and proof that it did.",
     tags: ["0 to 1", "Product Design", "UX Writing"],
@@ -1538,6 +1538,67 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
         "An iPhone app built on the same flow, not yet on the App Store."
       ],
       reflection: "The product keeps its three promises."
+    },
+    nextSlug: "faxies-iphone"
+  },
+  {
+    kind: "experience",
+    slug: "faxies-iphone",
+    title: "Faxies for iPhone",
+    clientOrBrand: "Faxies",
+    role: "Product & design lead",
+    period: "2026",
+    scope: "iOS app, UX/UI, UX writing",
+    summary:
+      "The Faxies app for iPhone, from a 13-screen design to a working build: the same price, hold and receipt as the web, plus sharing from Photos.",
+    tags: ["iOS", "Product Design", "Design to build"],
+    featured: false,
+    href: "/work/faxies-iphone",
+    cardVisual: {
+      type: "image",
+      // The first three screens of design v0.1, on the board's own grey, at 16:11.
+      src: "/projects/faxies-iphone/card-cover.webp",
+      alt: "Three iPhone screens from the first Faxies design: the welcome screen, the fax list and a new fax of 4 pages at $2.99",
+      tone: "paper"
+    },
+    // The page renders its own copy (components/case-study/faxies-iphone); these
+    // fields satisfy the shared type and repeat the draft's own sentences.
+    glance: {
+      challenge:
+        "The documents are already on the phone: a claim form in Files, a signed page as a photo, a PDF in Mail.",
+      role: "Product & design lead.",
+      outcome:
+        "Built in SwiftUI. It isn't on the App Store or TestFlight yet."
+    },
+    businessContext: [
+      "Faxies for iPhone sends the same fax as faxies.com: the same price, the same hold on the card and the same delivery receipt."
+    ],
+    audience: [
+      "Faxies is for people who fax now and then, often in a hurry and from a phone."
+    ],
+    strategy: [
+      "Design v0.1 has 13 screens in three groups: send a fax, know it landed, and what only the phone does."
+    ],
+    architecture: {
+      body: [
+        "Prices, page limits, failure messages and the receipt come from the same server as the web, through an API made for the app."
+      ]
+    },
+    conversion: [],
+    visualDirection: "Where the design and the product disagreed, the product won.",
+    finalExperience: [
+      {
+        caption: "The first three screens.",
+        visual: {
+          type: "image",
+          src: "/projects/faxies-iphone/design-board-send.webp",
+          alt: "Three iPhone screens from the first design"
+        }
+      }
+    ],
+    outcome: {
+      results: ["Built, not shipped."],
+      reflection: "Where the design and the product disagreed, the product won."
     },
     nextSlug: "installpros-technician-app"
   }

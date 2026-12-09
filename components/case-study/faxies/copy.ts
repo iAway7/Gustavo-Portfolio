@@ -1,6 +1,7 @@
 import type { ComparisonSide } from "@/components/case-study/installpros-uk/comparison-panel";
 import type {
   FailureRow,
+  Measure,
   PhoneShot,
   BrandPromise,
   StepStage
@@ -12,8 +13,8 @@ const IMG = "/projects/faxies";
 /**
  * Captures from the test environment, December 2026: test data, a simulated
  * fax line and fictional 555-01xx numbers. Desktop is 1440 × 928 CSS px and
- * phones 390 px wide, both at 2×. The iPhone design and the built app are
- * cropped to the same screen size so each pair lines up.
+ * phones 390 px wide, both at 2×. The phone figures are faxies.com in a
+ * phone's browser; the iPhone app has its own case, faxies-iphone.
  */
 export const SHOT = {
   home: { src: `${IMG}/home-desktop.webp`, width: 2200, height: 1418 },
@@ -24,11 +25,7 @@ export const SHOT = {
   reviewBefore: { src: `${IMG}/review-before-phone.webp`, width: 780, height: 990 },
   reviewAfter: { src: `${IMG}/review-after-phone.webp`, width: 780, height: 990 },
   sending: { src: `${IMG}/sending-phone.webp`, width: 780, height: 1328 },
-  retrying: { src: `${IMG}/retrying-phone.webp`, width: 780, height: 1328 },
-  iosDesignFaxes: { src: `${IMG}/ios-design-faxes-2.webp`, width: 780, height: 1688 },
-  iosBuiltFaxes: { src: `${IMG}/ios-built-faxes-2.webp`, width: 780, height: 1688 },
-  iosDesignDelivered: { src: `${IMG}/ios-design-delivered-2.webp`, width: 780, height: 1688 },
-  iosBuiltDelivered: { src: `${IMG}/ios-built-delivered-2.webp`, width: 780, height: 1688 }
+  retrying: { src: `${IMG}/retrying-phone.webp`, width: 780, height: 1328 }
 } as const;
 
 type Frame = { url: string; alt: string; lead: string; body: string };
@@ -38,7 +35,8 @@ type Copy = {
     tags: string[];
     title: string;
     subtitle: string;
-    meta: [string, string][];
+    /** Label, value and, for a value that is a link, where it goes. */
+    meta: [string, string, string?][];
     url: string;
     alt: string;
   };
@@ -85,8 +83,8 @@ type Copy = {
     label: string;
     title: string;
     body: string[];
-    pairs: [ComparisonSide, ComparisonSide][];
-    bug: string;
+    measures: Measure[];
+    rule: { lead: string; body: string };
   };
   closing: {
     nextProject: string;
@@ -103,8 +101,9 @@ export const COPY: Record<Locale, Copy> = {
         "Faxies is an online fax service for the US. I took it from brief to launch and led product and design around three promises: the price before anything else, a charge only if the fax arrives, and proof that it did.",
       meta: [
         ["Role", "Product & design lead"],
-        ["Timeline", "Oct – Dec 2026"],
-        ["Scope", "Product, UX/UI, UX writing, brand & iOS app"]
+        ["Timeline", "Oct – Nov 2026"],
+        ["Scope", "Product, UX/UI, UX writing, brand"],
+        ["Live", "faxies.com", "https://faxies.com"]
       ],
       url: "faxies.com",
       alt: "The Faxies home page: “Pay per fax. Proof it landed.” next to a card that asks for the fax number and the document, at $2.99"
@@ -177,19 +176,19 @@ export const COPY: Record<Locale, Copy> = {
       },
       pair: [
         {
-          label: "Before · October",
+          label: "Web on a phone · Before, October",
           figure: "Fig. 01",
           lead: "A price card and a list of promises",
           body: "The old review closed on a total and “What's included”, and one fax covered 5 pages.",
-          alt: "The old review screen on a phone: a total card for 2 pages at $2.99 and a “What's included” list",
+          alt: "The old review screen of faxies.com on a phone: a total card for 2 pages at $2.99 and a “What's included” list",
           ...SHOT.reviewBefore
         },
         {
-          label: "After · Now",
+          label: "Web on a phone · After, now",
           figure: "Fig. 02",
           lead: "Every line can be changed in place",
           body: "Recipient, document and cover page, each with “Change”, then the total: “Charged only if delivered.” One fax now covers 25 pages.",
-          alt: "The current review screen on a phone: rows for recipient, document and cover page, each with a Change link, and the total",
+          alt: "The current review screen of faxies.com on a phone: rows for recipient, document and cover page, each with a Change link, and the total",
           ...SHOT.reviewAfter
         }
       ],
@@ -234,19 +233,19 @@ export const COPY: Record<Locale, Copy> = {
       ],
       phones: [
         {
-          label: "Sending",
+          label: "Web on a phone · Sending",
           figure: "Fig. 03",
           lead: "The money line comes first",
           body: "“We'll charge $2.99 only if it's delivered.” Then: you can leave, an email will follow.",
-          alt: "A fax being sent, on a phone: a timeline from Queued to Sending, and the line about the $2.99 charge",
+          alt: "A fax being sent, on faxies.com on a phone: a timeline from Queued to Sending, and the line about the $2.99 charge",
           ...SHOT.sending
         },
         {
-          label: "Busy line",
+          label: "Web on a phone · Busy line",
           figure: "Fig. 04",
           lead: "A retry, not an error",
           body: "The timeline shows the next try and its time. The card stays on hold, not charged.",
-          alt: "A fax retrying on a phone: “The line was busy. We'll retry 2 more times at no extra charge.”",
+          alt: "A fax retrying on faxies.com on a phone: “The line was busy. We'll retry 2 more times at no extra charge.”",
           ...SHOT.retrying
         }
       ],
@@ -281,56 +280,35 @@ export const COPY: Record<Locale, Copy> = {
     },
     part05: {
       part: "Part 05",
-      label: "iPhone",
-      title: "The same promises, from the photo library.",
+      label: "Where it stands",
+      title: "Live, and ready to be measured against its promises.",
       body: [
-        "The app sends the same fax as the web, plus what only a phone does well: share photos straight to Faxies from the Photos app, and open a PDF in it from other apps.",
-        "Payment stays on the same card page as the web, with the same hold, instead of a native payment sheet. The app is built and runs in the simulator. It isn't on the App Store yet."
+        "faxies.com sends to the US and Canada with no account, holds the price on the card and charges it only on delivery, and gives a receipt as a page and a PDF. Plans are there for anyone who wants their own number to receive faxes and fax by email.",
+        "It is early, so this page shows the product, not results. When real faxes come in, each promise has a number to watch:"
       ],
-      pairs: [
-        [
-          {
-            label: "Design · Faxes",
-            figure: "Fig. 05",
-            lead: "The list, grouped by day",
-            body: "Each fax with its recipient, pages, time and status, and one button to send another.",
-            alt: "The iPhone design of the fax list: faxes grouped under Today and Last week, each with a status chip",
-            ...SHOT.iosDesignFaxes
-          },
-          {
-            label: "Built · Faxes",
-            figure: "Fig. 06",
-            lead: "The same list, live",
-            body: "Built with a Sending status, and an empty state for a new account.",
-            alt: "The built iPhone app's fax list: five faxes, Sending, Failed and Delivered",
-            ...SHOT.iosBuiltFaxes
-          }
-        ],
-        [
-          {
-            label: "Design · Delivered",
-            figure: "Fig. 07",
-            lead: "Proof on the screen",
-            body: "The confirmation, with the receipt right under it.",
-            alt: "The iPhone design of a delivered fax: “Your fax landed. All 4 pages.” over a delivery receipt",
-            ...SHOT.iosDesignDelivered
-          },
-          {
-            label: "Built · Delivered",
-            figure: "Fig. 08",
-            lead: "“Your fax landed. All 4 pages.”",
-            body: "The receipt shows who sent it, from which number and the fax ID, and downloads as a PDF.",
-            alt: "The built iPhone app showing a delivered fax and its receipt, with Download receipt and Send again",
-            ...SHOT.iosBuiltDelivered
-          }
-        ]
+      measures: [
+        {
+          promise: "The price before anything else",
+          measure: "how many people who see the price start a fax."
+        },
+        {
+          promise: "A charge only if it arrives",
+          measure: "how many holds are released, and whether a charge ever has to be explained to support."
+        },
+        {
+          promise: "Proof that it landed",
+          measure: "how many delivered faxes have their receipt opened or downloaded."
+        }
       ],
-      bug: "Checking the build turned up one bug: after paying, “Open Faxies” went back to the previous fax instead of the new one. It took one line to fix."
+      rule: {
+        lead: "One rule I'd keep.",
+        body: "The first copy draft, on October 11, held a plainer headline in reserve for as long as there was no receipt. The receipt went in on October 13, and only then did “Proof it landed” become the headline. Promise only what the product can already show."
+      }
     },
     closing: {
       nextProject: "Next project",
       footnote:
-        "Screens captured in a test environment with test data. The fax numbers are 555-01xx, reserved for fiction. Faxies sends to the US and Canada. The iPhone app runs in the simulator and isn't on the App Store."
+        "Screens captured in a test environment with test data. The fax numbers are 555-01xx, reserved for fiction. Faxies sends to the US and Canada."
     }
   },
   es: {
@@ -341,8 +319,9 @@ export const COPY: Record<Locale, Copy> = {
         "Faxies es un servicio de fax online para EE. UU. Lo llevé del brief al lanzamiento y dirigí el producto y el diseño alrededor de tres promesas: el precio antes que nada, el cobro solo si el fax llega y la prueba de que llegó.",
       meta: [
         ["Rol", "Dirección de producto y diseño"],
-        ["Fechas", "Oct – dic 2026"],
-        ["Alcance", "Producto, UX/UI, UX writing, marca y app de iPhone"]
+        ["Fechas", "Oct – nov 2026"],
+        ["Alcance", "Producto, UX/UI, UX writing y marca"],
+        ["En línea", "faxies.com", "https://faxies.com"]
       ],
       url: "faxies.com",
       alt: "La home de Faxies: “Pay per fax. Proof it landed.” junto a una tarjeta que pide el número de fax y el documento, por 2,99 $"
@@ -415,19 +394,19 @@ export const COPY: Record<Locale, Copy> = {
       },
       pair: [
         {
-          label: "Antes · Octubre",
+          label: "Web en el móvil · Antes, octubre",
           figure: "Fig. 01",
           lead: "Una tarjeta de precio y una lista de promesas",
           body: "La revisión antigua cerraba con un total y “What's included”, y un fax cubría 5 páginas.",
-          alt: "La pantalla de revisión antigua en un móvil: una tarjeta de total de 2 páginas por 2,99 $ y una lista “What's included”",
+          alt: "La pantalla de revisión antigua de faxies.com en un móvil: una tarjeta de total de 2 páginas por 2,99 $ y una lista “What's included”",
           ...SHOT.reviewBefore
         },
         {
-          label: "Después · Ahora",
+          label: "Web en el móvil · Después, ahora",
           figure: "Fig. 02",
           lead: "Cada línea se cambia en el sitio",
           body: "Destinatario, documento y portada, cada uno con “Change”, y después el total: “Charged only if delivered.” Un fax cubre ahora 25 páginas.",
-          alt: "La pantalla de revisión actual en un móvil: filas de destinatario, documento y portada, cada una con un enlace Change, y el total",
+          alt: "La pantalla de revisión actual de faxies.com en un móvil: filas de destinatario, documento y portada, cada una con un enlace Change, y el total",
           ...SHOT.reviewAfter
         }
       ],
@@ -472,19 +451,19 @@ export const COPY: Record<Locale, Copy> = {
       ],
       phones: [
         {
-          label: "Enviando",
+          label: "Web en el móvil · Enviando",
           figure: "Fig. 03",
           lead: "Primero, el dinero",
           body: "“We'll charge $2.99 only if it's delivered.” Después: puedes irte, llegará un email.",
-          alt: "Un fax enviándose en un móvil: una línea de tiempo de Queued a Sending y la frase sobre el cobro de 2,99 $",
+          alt: "Un fax enviándose en faxies.com en un móvil: una línea de tiempo de Queued a Sending y la frase sobre el cobro de 2,99 $",
           ...SHOT.sending
         },
         {
-          label: "Línea ocupada",
+          label: "Web en el móvil · Línea ocupada",
           figure: "Fig. 04",
           lead: "Un reintento, no un error",
           body: "La línea de tiempo muestra el próximo intento y su hora. La tarjeta sigue retenida, no cobrada.",
-          alt: "Un fax reintentando en un móvil: “The line was busy. We'll retry 2 more times at no extra charge.”",
+          alt: "Un fax reintentando en faxies.com en un móvil: “The line was busy. We'll retry 2 more times at no extra charge.”",
           ...SHOT.retrying
         }
       ],
@@ -519,56 +498,35 @@ export const COPY: Record<Locale, Copy> = {
     },
     part05: {
       part: "Parte 05",
-      label: "iPhone",
-      title: "Las mismas promesas, desde la fototeca.",
+      label: "Dónde está",
+      title: "En línea, y listo para medirse con sus promesas.",
       body: [
-        "La app manda el mismo fax que la web, más lo que solo un móvil hace bien: compartir fotos a Faxies desde la app Fotos y abrir en ella un PDF desde otras apps.",
-        "El pago se queda en la misma página de tarjeta que la web, con la misma retención, en lugar de una hoja de pago nativa. La app está construida y funciona en el simulador. Todavía no está en el App Store."
+        "faxies.com manda faxes a EE. UU. y Canadá sin cuenta, retiene el precio en la tarjeta y lo cobra solo con la entrega, y da un justificante como página y en PDF. Los planes están para quien quiera su propio número para recibir faxes y mandar faxes por email.",
+        "Es pronto, así que esta página muestra el producto, no resultados. Cuando lleguen faxes reales, cada promesa tiene un número que vigilar:"
       ],
-      pairs: [
-        [
-          {
-            label: "Diseño · Faxes",
-            figure: "Fig. 05",
-            lead: "La lista, agrupada por día",
-            body: "Cada fax con su destinatario, páginas, hora y estado, y un botón para mandar otro.",
-            alt: "El diseño de iPhone de la lista de faxes: faxes agrupados en Today y Last week, cada uno con su estado",
-            ...SHOT.iosDesignFaxes
-          },
-          {
-            label: "Construida · Faxes",
-            figure: "Fig. 06",
-            lead: "La misma lista, en vivo",
-            body: "Construida con un estado Sending, y un estado vacío para una cuenta nueva.",
-            alt: "La lista de faxes de la app de iPhone construida: cinco faxes, Sending, Failed y Delivered",
-            ...SHOT.iosBuiltFaxes
-          }
-        ],
-        [
-          {
-            label: "Diseño · Entregado",
-            figure: "Fig. 07",
-            lead: "La prueba en la pantalla",
-            body: "La confirmación, con el justificante justo debajo.",
-            alt: "El diseño de iPhone de un fax entregado: “Your fax landed. All 4 pages.” sobre un justificante de entrega",
-            ...SHOT.iosDesignDelivered
-          },
-          {
-            label: "Construida · Entregado",
-            figure: "Fig. 08",
-            lead: "“Your fax landed. All 4 pages.”",
-            body: "El justificante muestra quién lo mandó, desde qué número y el ID del fax, y se descarga en PDF.",
-            alt: "La app de iPhone construida mostrando un fax entregado y su justificante, con Download receipt y Send again",
-            ...SHOT.iosBuiltDelivered
-          }
-        ]
+      measures: [
+        {
+          promise: "El precio antes que nada",
+          measure: "cuántas personas que ven el precio empiezan un fax."
+        },
+        {
+          promise: "Cobrar solo si llega",
+          measure: "cuántas retenciones se liberan, y si alguna vez hay que explicarle un cobro a soporte."
+        },
+        {
+          promise: "La prueba de que llegó",
+          measure: "en cuántos faxes entregados se abre o se descarga el justificante."
+        }
       ],
-      bug: "Al revisar la build apareció un fallo: después de pagar, “Open Faxies” volvía al fax anterior en lugar del nuevo. Se arregló con una línea."
+      rule: {
+        lead: "Una regla que mantendría.",
+        body: "El primer borrador del copy, del 11 de octubre, guardaba en reserva un titular más llano mientras no hubiera justificante. El justificante entró el 13 de octubre, y solo entonces “Proof it landed” pasó a ser el titular. Prometer solo lo que el producto ya puede demostrar."
+      }
     },
     closing: {
       nextProject: "Siguiente proyecto",
       footnote:
-        "Capturas hechas en un entorno de pruebas, con datos de prueba. Los números de fax son 555-01xx, reservados para la ficción. Faxies manda faxes a EE. UU. y Canadá. La app de iPhone funciona en el simulador y no está en el App Store."
+        "Capturas hechas en un entorno de pruebas, con datos de prueba. Los números de fax son 555-01xx, reservados para la ficción. Faxies manda faxes a EE. UU. y Canadá."
     }
   }
 };

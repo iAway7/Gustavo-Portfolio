@@ -32,7 +32,8 @@ export const OG_IMAGE_BY_SLUG: Record<string, string> = {
   "installpros-uk-segments": "/og/installpros-uk-segments.png",
   "installpros-design-system": "/og/installpros-design-system.png",
   "emmvi-growth-platform": "/og/emmvi.png",
-  faxies: "/og/faxies.png"
+  faxies: "/og/faxies.png",
+  "faxies-iphone": "/og/faxies-iphone.png"
 };
 
 /** Build an absolute URL from a site-relative path. */
