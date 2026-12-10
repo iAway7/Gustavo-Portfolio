@@ -89,7 +89,7 @@ export const COPY: Record<Locale, Copy> = {
       },
       meta: [
         ["Role", "Product & design lead"],
-        ["Timeline", "Nov – Dec 2026"],
+        ["Timeline", "2 months"],
         ["Scope", "iOS app, UX/UI, UX writing"],
         ["Status", "Built, not yet released"]
       ],
@@ -304,7 +304,7 @@ export const COPY: Record<Locale, Copy> = {
       },
       meta: [
         ["Rol", "Dirección de producto y diseño"],
-        ["Fechas", "Nov – dic 2026"],
+        ["Duración", "2 meses"],
         ["Alcance", "App de iOS, UX/UI, UX writing"],
         ["Estado", "Construida, aún sin publicar"]
       ],
